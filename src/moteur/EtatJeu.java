@@ -1,88 +1,73 @@
 package moteur;
 
+import java.util.List;
+
 /**
  * Classe abstraite représentant l'état d'une partie de jeu.
  * Gère les opérations communes liées à l'état du plateau et aux conditions de fin.
- * 
- * @author Nouha
+ *
+ * @author
  * @version 1.0
  * @since Java 21
  */
 public abstract class EtatJeu {
-    
+
     /** Le plateau de jeu sur lequel se déroule la partie */
     protected Plateau plateau;
-    
+
     /**
      * Constructeur de l'état du jeu.
      * Initialise l'état avec un plateau de jeu spécifique.
-     * 
+     *
      * @param plateau le plateau de jeu à associer à cet état
      */
     public EtatJeu(Plateau plateau) {
         this.plateau = plateau;
     }
-    
+
     /**
-     * Obtient la position gagnante s'il y en a une.
-     * Cette méthode identifie et retourne la position du dernier coup
-     * qui a mené à la victoire, ou null s'il n'y a pas de gagnant.
-     * 
-     * @return la position gagnante, ou null si aucune victoire détectée
+     * Obtient le plateau de jeu.
+     *
+     * @return le plateau de jeu
      */
-    public abstract Position obtenirPositionGagnante();
-    
+    public Plateau obtenirPlateau() {
+        return plateau;
+    }
+
     /**
-     * Place un pion à une position donnée sur le plateau.
-     * Cette méthode effectue l'action de placement d'un pion et met à jour
-     * l'état du jeu en conséquence.
-     * 
+     * Met à jour l'état du jeu avec une nouvelle action.
+     *
      * @param position la position où placer le pion
      * @param symbole le symbole du joueur ('X' ou 'O')
-     * @param c un caractère supplémentaire (peut être utilisé pour des cas spéciaux)
      */
-    public abstract void placerPionPosition(Position position, char symbole, char c);
-    
+    public abstract void mettreAJourEtat(Position position, char symbole);
+
     /**
-     * Teste si le plateau est complètement vide.
-     * Un plateau vide signifie qu'aucun pion n'a encore été placé.
-     * 
-     * @return true si le plateau est vide, false sinon
+     * Vérifie si la partie est terminée (victoire ou nul).
+     *
+     * @return true si la partie est terminée, false sinon
      */
-    public abstract boolean testVide();
-    
+    public abstract boolean estPartieTerminee();
+
     /**
-     * Teste si le plateau est complètement rempli.
-     * Un plateau plein signifie qu'il n'y a plus de cases disponibles.
-     * 
-     * @return true si le plateau est plein, false sinon
+     * Retourne le joueur gagnant s'il y en a un.
+     *
+     * @return le joueur gagnant, ou null s'il n'y a pas de gagnant
      */
-    public abstract boolean testPlein();
-    
+    public abstract Joueur obtenirGagnant();
+
     /**
-     * Vérifie si la partie est nulle (match nul).
-     * Une partie est généralement nulle si le plateau est plein
-     * et qu'aucun joueur n'a gagné.
-     * 
+     * Vérifie si la partie est nulle.
+     *
      * @return true si la partie est nulle, false sinon
      */
     public abstract boolean estPartieNulle();
-    
+
     /**
-     * Retourne le plateau de jeu associé à cet état.
-     * 
-     * @return le plateau de jeu
+     * Retourne les positions formant l'alignement gagnant.
+     * Utile pour afficher l'alignement gagnant avec mise en évidence.
+     *
+     * @return Liste des positions gagnantes (vide si pas de victoire)
      */
-    public Plateau getPlateau() {
-        return plateau;
-    }
-    
-    /**
-     * Modifie le plateau de jeu associé à cet état.
-     * 
-     * @param plateau le nouveau plateau de jeu
-     */
-    public void setPlateau(Plateau plateau) {
-        this.plateau = plateau;
-    }
+    public abstract List<Position> obtenirPositionsGagnantes();
 }

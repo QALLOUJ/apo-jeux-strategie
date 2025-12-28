@@ -56,4 +56,5 @@ public interface Affichage {
      * @param joueur Le joueur dont c'est le tour
      */
     void afficherTourJoueur(Joueur joueur);
+    void afficherAperçuCoup(Plateau plateau, Position position, char symbole);
 }
