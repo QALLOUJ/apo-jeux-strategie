@@ -1,35 +1,32 @@
 package terminal;
 
 import moteur.LectureEntree;
+import moteur.Joueur;
+import moteur.Plateau;
+
 import java.util.Scanner;
 
-/**
- * Implémentation concrète de LectureEntree pour le mode terminal.
- *
- * Cette classe lit les actions des joueurs depuis le clavier en utilisant Scanner.
- */
 public class LectureEntreeTerminal implements LectureEntree {
 
     private final Scanner scanner;
 
-    /**
-     * Constructeur de la lecture d'entrée terminal.
-     * Initialise le Scanner pour lire les entrées standard.
-     */
     public LectureEntreeTerminal() {
         this.scanner = new Scanner(System.in);
     }
 
     @Override
-    public String lireAction() {
-        System.out.print("Entrez votre coup : ");
+    public String lireAction(Joueur joueur) {
+        System.out.print("Joueur " + joueur.getNom() + ", entrez votre coup : ");
         return scanner.nextLine().trim();
     }
 
-    /**
-     * Ferme les ressources utilisées par le Scanner.
-     * À appeler à la fin du programme.
-     */
+    @Override
+    public boolean estValide(String action, Plateau plateau) {
+        // Ici tu peux mettre une vraie validation si tu veux
+        // Pour le moment on accepte tout ce qui n'est pas vide
+        return action != null && !action.isEmpty();
+    }
+
     public void fermer() {
         if (scanner != null) {
             scanner.close();

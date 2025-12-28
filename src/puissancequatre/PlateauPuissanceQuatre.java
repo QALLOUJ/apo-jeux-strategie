@@ -21,7 +21,7 @@ public class PlateauPuissanceQuatre implements Plateau {
     @Override
     public boolean estPositionValide(Position position) {
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
-        int colonne = pos.getColonne();
+        int colonne = pos.getColonneIndex();
         return colonne >= 1 && colonne <= COLONNES;
     }
 
@@ -29,7 +29,7 @@ public class PlateauPuissanceQuatre implements Plateau {
     public boolean estVide(Position position) {
         if (!estPositionValide(position)) return false;
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
-        return !estColonnePleine(pos.getColonne());
+        return !estColonnePleine(pos.getColonneIndex());
     }
 
     @Override
@@ -38,7 +38,7 @@ public class PlateauPuissanceQuatre implements Plateau {
             throw new IllegalArgumentException("Colonne invalide ou pleine");
 
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
-        int colonne = pos.getColonne();
+        int colonne = pos.getColonneIndex();
 
         int ligne = obtenirPositionSommet(colonne);
         grille[ligne][colonne - 1] = symboleJoueur;
@@ -57,7 +57,7 @@ public class PlateauPuissanceQuatre implements Plateau {
             throw new IllegalArgumentException("Position invalide");
 
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
-        int colonne = pos.getColonne() - 1;
+        int colonne = pos.getColonneIndex() - 1;
 
         for (int i = 0; i < LIGNES; i++)
             if (grille[i][colonne] != ' ')
@@ -98,4 +98,135 @@ public class PlateauPuissanceQuatre implements Plateau {
             for (int j = 0; j < COLONNES; j++)
                 grille[i][j] = ' ';
     }
+    public List<Position> verifierVictoire(char symbole) {
+        List<Position> alignement = new ArrayList<>();
+
+        // Vérifier les lignes
+        for (int i = 0; i < LIGNES; i++) {
+            for (int j = 0; j <= COLONNES - GAGNANT_ALIGNEMENT; j++) {
+                boolean gagne = true;
+                for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                    if (grille[i][j + k] != symbole) {
+                        gagne = false;
+                        break;
+                    }
+                }
+                if (gagne) {
+                    for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                        alignement.add(new PositionPuissanceQuatre(j + k + 1));
+                    }
+                    return alignement;
+                }
+            }
+        }
+
+        // Vérifier les colonnes
+        for (int j = 0; j < COLONNES; j++) {
+            for (int i = 0; i <= LIGNES - GAGNANT_ALIGNEMENT; i++) {
+                boolean gagne = true;
+                for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                    if (grille[i + k][j] != symbole) {
+                        gagne = false;
+                        break;
+                    }
+                }
+                if (gagne) {
+                    for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                        alignement.add(new PositionPuissanceQuatre(j + 1));
+                    }
+                    return alignement;
+                }
+            }
+        }
+
+        // Vérifier diagonale descendante (\)
+        for (int i = 0; i <= LIGNES - GAGNANT_ALIGNEMENT; i++) {
+            for (int j = 0; j <= COLONNES - GAGNANT_ALIGNEMENT; j++) {
+                boolean gagne = true;
+                for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                    if (grille[i + k][j + k] != symbole) {
+                        gagne = false;
+                        break;
+                    }
+                }
+                if (gagne) {
+                    for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                        alignement.add(new PositionPuissanceQuatre(j + k + 1));
+                    }
+                    return alignement;
+                }
+            }
+        }
+
+        // Vérifier diagonale montante (/)
+        for (int i = GAGNANT_ALIGNEMENT - 1; i < LIGNES; i++) {
+            for (int j = 0; j <= COLONNES - GAGNANT_ALIGNEMENT; j++) {
+                boolean gagne = true;
+                for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                    if (grille[i - k][j + k] != symbole) {
+                        gagne = false;
+                        break;
+                    }
+                }
+                if (gagne) {
+                    for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
+                        alignement.add(new PositionPuissanceQuatre(j + k + 1));
+                    }
+                    return alignement;
+                }
+            }
+        }
+
+        return alignement;
+    }
+    public char[][] getGrille() {
+        return grille;
+    }
+
+    /**
+     * Retourne le nombre de lignes
+     */
+    public int getLignes() {
+        return LIGNES;
+    }
+
+    /**
+     * Retourne le nombre de colonnes
+     */
+    public int getColonnes() {
+        return COLONNES;
+    }
+    @Override
+    public String obtenirApercu(Position position, char symbole) {
+        PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
+        int colonne = pos.getColonneIndex();
+        int ligneVide = obtenirPositionSommet(colonne);
+
+        if (ligneVide == -1) {
+            return "Colonne pleine !\n" + obtenirRepresentation();
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < LIGNES; i++) {
+            sb.append("| ");
+            for (int j = 0; j < COLONNES; j++) {
+                if (i == ligneVide && j == colonne - 1) {
+                    sb.append(">").append(symbole).append("<");
+                } else {
+                    char c = grille[i][j];
+                    sb.append(c == ' ' ? "." : c).append(" ");
+                }
+            }
+            sb.append("|\n");
+        }
+
+        sb.append("  1 2 3 4 5 6 7");
+        return sb.toString();
+    }
+
+
 }
+
+
+

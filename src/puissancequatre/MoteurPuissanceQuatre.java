@@ -21,7 +21,7 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
     @Override
     protected void initialiserEtatJeu() {
         PlateauPuissanceQuatre plateau = new PlateauPuissanceQuatre();
-        this.etatJeu = new EtatPuissanceQuatre(plateau, joueurs, LONGUEUR_GAGNANTE);
+        this.etatJeu = new EtatPuissanceQuatre(plateau, joueurs);
     }
 
     @Override
@@ -46,6 +46,6 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
     @Override
     protected Position analyserAction(String action) {
         int colonne = Integer.parseInt(action.trim());
-        return new PositionPuissanceQuatre(colonne - 1); // -1 car l'index commence à 0
+        return new PositionPuissanceQuatre(colonne );
     }
 }

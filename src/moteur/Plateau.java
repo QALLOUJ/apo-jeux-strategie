@@ -53,4 +53,6 @@ public interface Plateau {
      * @return état actuel du plateau sous forme de chaîne de caractères
      */
     String obtenirRepresentation();
+    String obtenirApercu(Position position, char symbole);
+
 }

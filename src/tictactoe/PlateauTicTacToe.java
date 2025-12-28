@@ -72,6 +72,7 @@ public class PlateauTicTacToe implements Plateau {
     }
 
     @Override
+
     public String obtenirRepresentation() {
         StringBuilder sb = new StringBuilder();
 
@@ -79,7 +80,15 @@ public class PlateauTicTacToe implements Plateau {
             sb.append("| ");
             for (int j = 0; j < TAILLE; j++) {
                 char c = grille[i][j];
-                sb.append(c == ' ' ? (i * TAILLE + j + 1) : c).append(" ");
+
+                if (c == ' ' || c == '\0') {
+                    int numCase = i * TAILLE + j + 1;
+                    sb.append(numCase);
+                } else {
+                    sb.append(c);
+                }
+
+                sb.append(" ");
             }
             sb.append("|\n");
         }
@@ -87,9 +96,112 @@ public class PlateauTicTacToe implements Plateau {
         return sb.toString();
     }
 
+
     private void reinitialiser() {
         for (int i = 0; i < TAILLE; i++)
             for (int j = 0; j < TAILLE; j++)
                 grille[i][j] = ' ';
+    }
+    /**
+     * Vérifie s'il y a une victoire pour un symbole donné.
+     * Retourne la liste des positions formant l'alignement gagnant.
+     *
+     * @param symbole Le symbole à vérifier ('X' ou 'O')
+     * @return Une liste contenant les positions de l'alignement gagnant,
+     *         ou une liste vide s'il n'y a pas de victoire
+     */
+    public List<Position> verifierVictoire(char symbole) {
+        List<Position> alignement = new ArrayList<>();
+
+        // Vérifier les lignes
+        for (int i = 0; i < TAILLE; i++) {
+            if (alignementGagnant(grille[i][0], grille[i][1], grille[i][2], symbole, alignement, i, 0, 0, 1)) {
+                return alignement;
+            }
+        }
+
+        // Vérifier les colonnes
+        for (int j = 0; j < TAILLE; j++) {
+            if (alignementGagnant(grille[0][j], grille[1][j], grille[2][j], symbole, alignement, 0, j, 1, 0)) {
+                return alignement;
+            }
+        }
+
+        // Vérifier la diagonale principale
+        if (alignementGagnant(grille[0][0], grille[1][1], grille[2][2], symbole, alignement, 0, 0, 1, 1)) {
+            return alignement;
+        }
+
+        // Vérifier la diagonale secondaire
+        if (alignementGagnant(grille[0][2], grille[1][1], grille[2][0], symbole, alignement, 0, 2, 1, -1)) {
+            return alignement;
+        }
+
+        return alignement;
+    }
+
+    /**
+     * Méthode privée pour vérifier un alignement
+     */
+    private boolean alignementGagnant(char a, char b, char c, char symbole,
+                                      List<Position> alignement, int ligneDeb, int colonneDeb,
+                                      int deltaLigne, int deltaColonne) {
+        if (a == symbole && b == symbole && c == symbole) {
+            alignement.clear();
+
+            for (int i = 0; i < GAGNANT_ALIGNEMENT; i++) {
+                int ligne = ligneDeb + i * deltaLigne;
+                int colonne = colonneDeb + i * deltaColonne;
+                int numPosition = ligne * TAILLE + colonne + 1;
+                alignement.add(new PositionTicTacToe(numPosition));
+            }
+
+            return true;
+        }
+        return false;
+    }
+    // 1. Pour l'affichage dans AffichageTerminal
+    public char[][] getGrille() {
+        return grille;
+    }
+
+    // 2. Pour l'affichage dans AffichageTerminal
+    public int getTaille() {
+        return TAILLE;
+    }
+
+    // 3. Pour la confirmation de placement dans MoteurDeJeu
+    @Override
+    public String obtenirApercu(Position position, char symbole) {
+        if (!estPositionValide(position)) {
+            return "Position invalide !\n" + obtenirRepresentation();
+        }
+
+        PositionTicTacToe pos = (PositionTicTacToe) position;
+        int p = pos.getNumPosition();
+        int ligne = (p - 1) / TAILLE;
+        int colonne = (p - 1) % TAILLE;
+
+        // Vérifier si la case est vide
+        if (grille[ligne][colonne] != ' ') {
+            return "Case déjà occupée !\n" + obtenirRepresentation();
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < TAILLE; i++) {
+            sb.append("| ");
+            for (int j = 0; j < TAILLE; j++) {
+                if (i == ligne && j == colonne) {
+                    sb.append(">").append(symbole).append("<");
+                } else {
+                    char c = grille[i][j];
+                    sb.append(c == ' ' ? (i * TAILLE + j + 1) : c).append(" ");
+                }
+            }
+            sb.append("|\n");
+        }
+
+        return sb.toString();
     }
 }
