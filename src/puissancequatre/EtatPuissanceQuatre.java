@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 /**
+ * Implémentation concrète de EtatJeu pour le jeu du Puissance-Quatre.
  *
  * Gère l'état complet d'une partie de Puissance-Quatre :
  * - La mise à jour du plateau après chaque coup

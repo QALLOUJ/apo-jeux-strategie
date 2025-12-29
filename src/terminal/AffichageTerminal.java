@@ -13,7 +13,7 @@ import moteur.*;
  * - Des séparateurs pour améliorer la lisibilité
  * - Des couleurs ANSI (optionnel, commenté dans le code)
  *
- * @author Votre Nom
+ * @author Ashley
  * @version 1.0
  */
 public class AffichageTerminal implements Affichage {

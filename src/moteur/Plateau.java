@@ -48,6 +48,4 @@ public interface Plateau {
     char getCase(Position position);
 
     String obtenirRepresentation();
-    String obtenirApercu(Position position, char symbole);
-
 }
