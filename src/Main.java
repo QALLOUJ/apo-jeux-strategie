@@ -18,8 +18,17 @@ public class Main {
 
     private static int lireChoixJeu(Scanner scanner, Affichage affichage) {
         System.out.print("Votre choix (1 ou 2) : ");
+
+        // Vérifier si l'utilisateur veut quitter
+        String input = scanner.nextLine().trim();
+        if (input.equalsIgnoreCase("q")) {
+            System.out.println("Au revoir !");
+            scanner.close();
+            System.exit(0);
+        }
+
         try {
-            int choix = Integer.parseInt(scanner.nextLine().trim());
+            int choix = Integer.parseInt(input);
             if (choix != 1 && choix != 2) {
                 affichage.afficherErreurChoixInvalide();
                 return -1;
@@ -35,6 +44,14 @@ public class Main {
         affichage.afficherMessage("");
         System.out.print("Nom du Joueur " + numero + " : ");
         String nom = scanner.nextLine().trim();
+
+        // Vérifier si l'utilisateur veut quitter
+        if (nom.equalsIgnoreCase("q")) {
+            System.out.println("Au revoir !");
+            scanner.close();
+            System.exit(0);  // Arrête le programme
+        }
+
         return nom.isEmpty() ? "Joueur " + numero : nom;
     }
 
