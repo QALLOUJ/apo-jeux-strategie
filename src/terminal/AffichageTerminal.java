@@ -317,4 +317,23 @@ public class AffichageTerminal implements Affichage {
         System.out.println("|");
     }
 
+    public void afficherMessageFin() {
+        afficherMessage("");
+        afficherMessage("Merci d'avoir joué ! À bientôt !");
+    }
+
+    public void afficherErreurChoixInvalide() {
+        afficherMessage("❌ Choix invalide ! Veuillez entrer 1 ou 2.");
+    }
+
+    public void afficherMenuPrincipal() {
+        afficherMessage("╔════════════════════════════════════════╗");
+        afficherMessage("║   BIENVENUE AUX JEUX DE SOCIÉTÉ !      ║");
+        afficherMessage("╚════════════════════════════════════════╝");
+        afficherMessage("");
+        afficherMessage("Choisissez un jeu :");
+        afficherMessage("1. Tic-Tac-Toe");
+        afficherMessage("2. Puissance-Quatre");
+        afficherMessage("");
+    }
 }

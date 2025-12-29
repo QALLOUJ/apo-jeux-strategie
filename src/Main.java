@@ -14,74 +14,77 @@ import java.util.Scanner;
  * Permet de choisir entre Tic-Tac-Toe et Puissance-Quatre,
  * crée les joueurs et démarre la partie.
  */
-public class  Main {
+public class Main {
+
+    private static int lireChoixJeu(Scanner scanner, Affichage affichage) {
+        System.out.print("Votre choix (1 ou 2) : ");
+        try {
+            int choix = Integer.parseInt(scanner.nextLine().trim());
+            if (choix != 1 && choix != 2) {
+                affichage.afficherErreurChoixInvalide();
+                return -1;
+            }
+            return choix;
+        } catch (NumberFormatException e) {
+            affichage.afficherErreurChoixInvalide();
+            return -1;
+        }
+    }
+
+    private static String lireNomJoueur(Scanner scanner, Affichage affichage, int numero) {
+        affichage.afficherMessage("");
+        System.out.print("Nom du Joueur " + numero + " : ");
+        String nom = scanner.nextLine().trim();
+        return nom.isEmpty() ? "Joueur " + numero : nom;
+    }
+
+    private static MoteurDeJeu creerMoteur(int choix, Joueur j1, Joueur j2,
+                                           Affichage affichage, LectureEntree lectureEntree) {
+        if (choix == 1) {
+            return new MoteurTicTacToe(j1, j2, affichage, lectureEntree);
+        } else {
+            return new MoteurPuissanceQuatre(j1, j2, affichage, lectureEntree);
+        }
+    }
+
+    private static void fermerRessources(LectureEntree lectureEntree, Scanner scanner) {
+        if (lectureEntree instanceof LectureEntreeTerminal) {
+            ((LectureEntreeTerminal) lectureEntree).fermer();
+        }
+        scanner.close();
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Affichage affichage = new AffichageTerminal();
         LectureEntree lectureEntree = new LectureEntreeTerminal();
 
-        // Afficher le menu
-        affichage.afficherMessage("╔════════════════════════════════════════╗");
-        affichage.afficherMessage("║   BIENVENUE AUX JEUX DE SOCIÉTÉ !      ║");
-        affichage.afficherMessage("╚════════════════════════════════════════╝");
-        affichage.afficherMessage("");
-        affichage.afficherMessage("Choisissez un jeu :");
-        affichage.afficherMessage("1. Tic-Tac-Toe");
-        affichage.afficherMessage("2. Puissance-Quatre");
-        affichage.afficherMessage("");
+        // Afficher le menu et obtenir le choix
+        affichage.afficherMenuPrincipal();
+        int choixJeu = lireChoixJeu(scanner, affichage);
 
-        // Lire le choix du jeu
-        System.out.print("Votre choix (1 ou 2) : ");
-        int choixJeu = 0;
-        try {
-            choixJeu = Integer.parseInt(scanner.nextLine().trim());
-        } catch (NumberFormatException e) {
-            affichage.afficherMessage("❌ Choix invalide !");
-            scanner.close();
-            return;
-        }
-
-        if (choixJeu != 1 && choixJeu != 2) {
-            affichage.afficherMessage("❌ Choix invalide ! Veuillez entrer 1 ou 2.");
+        if (choixJeu == -1) {
             scanner.close();
             return;
         }
 
         // Demander les noms des joueurs
-        affichage.afficherMessage("");
-        System.out.print("Nom du Joueur 1 : ");
-        String nom1 = scanner.nextLine().trim();
-        if (nom1.isEmpty()) nom1 = "Joueur 1";
-
-        System.out.print("Nom du Joueur 2 : ");
-        String nom2 = scanner.nextLine().trim();
-        if (nom2.isEmpty()) nom2 = "Joueur 2";
+        String nom1 = lireNomJoueur(scanner, affichage, 1);
+        String nom2 = lireNomJoueur(scanner, affichage, 2);
 
         // Créer les joueurs
         Joueur joueur1 = new Joueur(nom1, 'X');
         Joueur joueur2 = new Joueur(nom2, 'O');
 
         // Lancer le jeu approprié
-        MoteurDeJeu moteur = null;
-
-        if (choixJeu == 1) {
-            moteur = new MoteurTicTacToe(joueur1, joueur2, affichage, lectureEntree);
-        } else {
-            moteur = new MoteurPuissanceQuatre(joueur1, joueur2, affichage, lectureEntree);
-        }
+        MoteurDeJeu moteur = creerMoteur(choixJeu, joueur1, joueur2, affichage, lectureEntree);
 
         // Démarrer la partie
         affichage.afficherMessage("");
         moteur.demarrerJeu();
 
         // Fermer les ressources
-        if (lectureEntree instanceof LectureEntreeTerminal) {
-            ((LectureEntreeTerminal) lectureEntree).fermer();
-        }
-        scanner.close();
-
-        affichage.afficherMessage("");
-        affichage.afficherMessage("Merci d'avoir joué ! À bientôt !");
+        fermerRessources(lectureEntree, scanner);
+        affichage.afficherMessageFin();
     }
 }

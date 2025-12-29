@@ -1,5 +1,6 @@
 package terminal;
 
+import moteur.Affichage;
 import moteur.LectureEntree;
 import moteur.Joueur;
 import moteur.Plateau;
@@ -22,8 +23,6 @@ public class LectureEntreeTerminal implements LectureEntree {
 
     @Override
     public boolean estValide(String action, Plateau plateau) {
-        // Ici tu peux mettre une vraie validation si tu veux
-        // Pour le moment on accepte tout ce qui n'est pas vide
         return action != null && !action.isEmpty();
     }
 

@@ -57,4 +57,7 @@ public interface Affichage {
      */
     void afficherTourJoueur(Joueur joueur);
     void afficherAperçuCoup(Plateau plateau, Position position, char symbole);
+    void afficherMenuPrincipal();
+    void afficherErreurChoixInvalide();
+    void afficherMessageFin();
 }
