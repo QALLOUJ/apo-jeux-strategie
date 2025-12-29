@@ -95,7 +95,7 @@ public abstract class MoteurDeJeu {
                 // =========================
 
                 // Afficher l'aperçu avec le pion temporaire en évidence
-                affichage.afficherAperçuCoup(etatJeu.obtenirPlateau(), position, joueurCourant.getSymbole());
+                affichage.afficherApercuCoup(etatJeu.obtenirPlateau(), position, joueurCourant.getSymbole());
 
                 affichage.afficherMessage(
                         "Confirmer le coup ? (Entrée = OUI / autre = NON)");
@@ -137,7 +137,11 @@ public abstract class MoteurDeJeu {
         Joueur gagnant = etatJeu.obtenirGagnant();
 
         if (gagnant != null) {
-            affichage.afficherGagnant(gagnant, etatJeu.obtenirPlateau());
+            affichage.afficherGagnant(
+                    gagnant,
+                    etatJeu.obtenirPlateau(),
+                    etatJeu.obtenirPositionsGagnantes()
+            );
         } else if (etatJeu.estPartieNulle()) {
             affichage.afficherPlateau(etatJeu.obtenirPlateau());
             affichage.afficherPartieNulle();

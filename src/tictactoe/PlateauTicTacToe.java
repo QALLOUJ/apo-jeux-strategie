@@ -4,6 +4,9 @@ import moteur.Plateau;
 import moteur.Position;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
+
 
 public class PlateauTicTacToe implements Plateau {
 
@@ -86,6 +89,69 @@ public class PlateauTicTacToe implements Plateau {
                     sb.append(numCase);
                 } else {
                     sb.append(c);
+                }
+
+                sb.append(" ");
+            }
+            sb.append("|\n");
+        }
+
+        return sb.toString();
+    }
+
+    @Override
+    public String obtenirRepresentationApercu(Position position, char symbole) {
+        PositionTicTacToe pos = (PositionTicTacToe) position;
+        int numPos = pos.getNumPosition();
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < TAILLE; i++) {
+            sb.append("| ");
+            for (int j = 0; j < TAILLE; j++) {
+                int numCase = i * TAILLE + j + 1;
+                char c = grille[i][j];
+
+                if (numCase == numPos) {
+                    sb.append(">").append(symbole).append("<");
+                } else if (c == ' ' || c == '\0') {
+                    sb.append(" " + numCase + " ");
+                } else {
+                    sb.append(" " + c + " ");
+                }
+
+                sb.append(" ");
+            }
+            sb.append("|\n");
+        }
+
+        return sb.toString();
+    }
+
+    @Override
+    public String obtenirRepresentationGagnante(List<Position> positionsGagnantes) {
+        Set<Integer> positions = new HashSet<>();
+
+        for (Position p : positionsGagnantes) {
+            PositionTicTacToe pos = (PositionTicTacToe) p;
+            positions.add(pos.getNumPosition());
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < TAILLE; i++) {
+            sb.append("|");
+            for (int j = 0; j < TAILLE; j++) {
+                int numCase = i * TAILLE + j + 1;
+                char c = grille[i][j];
+
+                if (positions.contains(numCase)) {
+                    // 👉 mise en évidence
+                    sb.append("(").append(c).append(")");
+                } else if (c == ' ' || c == '\0') {
+                    sb.append(" " + numCase +  " ");
+                } else {
+                    sb.append(" " + c + " ");
                 }
 
                 sb.append(" ");

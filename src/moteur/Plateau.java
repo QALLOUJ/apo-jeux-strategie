@@ -1,5 +1,7 @@
 package moteur;
 
+import java.util.List;
+
 /**
  * Interface représentant un plateau de jeu générique.
  *
@@ -48,4 +50,6 @@ public interface Plateau {
     char getCase(Position position);
 
     String obtenirRepresentation();
+    String obtenirRepresentationApercu(Position position, char symbole);
+    String obtenirRepresentationGagnante(List<Position> positionsGagnantes);
 }

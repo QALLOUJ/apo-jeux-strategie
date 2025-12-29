@@ -1,6 +1,8 @@
 package terminal;
 
 import moteur.*;
+import java.util.List;
+
 
 /**
  * Implémentation de l'interface Affichage pour un affichage dans le terminal.
@@ -65,7 +67,7 @@ public class AffichageTerminal implements Affichage {
     }
 
     @Override
-    public void afficherGagnant(Joueur joueur, Plateau plateau) {
+    public void afficherGagnant(Joueur joueur, Plateau plateau, List<Position> positionsGagnantes) {
         System.out.println();
         System.out.println();
 
@@ -90,7 +92,7 @@ public class AffichageTerminal implements Affichage {
         // Afficher le plateau final avec la configuration gagnante
         System.out.println("Configuration finale :");
         System.out.println();
-        String representation = plateau.obtenirRepresentation();
+        String representation = plateau.obtenirRepresentationGagnante(positionsGagnantes);
         System.out.println(representation);
         System.out.println();
 
@@ -241,7 +243,7 @@ public class AffichageTerminal implements Affichage {
      * @param position La position choisie
      * @param symbole Le symbole du joueur ('X' ou 'O')
      */
-    public void afficherAperçuCoup(Plateau plateau, Position position, char symbole) {
+    public void afficherApercuCoup(Plateau plateau, Position position, char symbole) {
         System.out.println();
         System.out.println(" Aperçu du coup proposé :");
         System.out.println("┌" + "─".repeat(LARGEUR_CADRE - 2) + "┐");
@@ -250,71 +252,9 @@ public class AffichageTerminal implements Affichage {
         System.out.println();
 
         // Afficher le plateau avec le pion temporaire en évidence
-        if (plateau instanceof tictactoe.PlateauTicTacToe) {
-            afficherAperçuTicTacToe((tictactoe.PlateauTicTacToe) plateau, position, symbole);
-        } else if (plateau instanceof puissancequatre.PlateauPuissanceQuatre) {
-            afficherAperçuPuissanceQuatre((puissancequatre.PlateauPuissanceQuatre) plateau, position, symbole);
-        }
+        System.out.println(plateau.obtenirRepresentationApercu(position, symbole));
 
         System.out.println();
-    }
-
-    /**
-     * Affiche l'aperçu pour Tic-Tac-Toe avec le pion temporaire entouré de > <
-     */
-    private void afficherAperçuTicTacToe(tictactoe.PlateauTicTacToe plateau, Position position, char symbole) {
-        tictactoe.PositionTicTacToe pos = (tictactoe.PositionTicTacToe) position;
-        int numPos = pos.getNumPosition();
-
-        char[][] grille = plateau.getGrille();
-
-        for (int i = 0; i < 3; i++) {
-            System.out.print("| ");
-            for (int j = 0; j < 3; j++) {
-                char c = grille[i][j];
-                int num = i * 3 + j + 1;
-
-                if (num == numPos) {
-                    // C'est la position choisie : afficher avec > <
-                    System.out.print(">" + symbole + "< ");
-                } else if (c == ' ') {
-                    System.out.print(num + " ");
-                } else {
-                    System.out.print(c + " ");
-                }
-            }
-            System.out.println("|");
-        }
-    }
-
-    private void afficherAperçuPuissanceQuatre(puissancequatre.PlateauPuissanceQuatre plateau, Position position, char symbole) {
-        puissancequatre.PositionPuissanceQuatre pos = (puissancequatre.PositionPuissanceQuatre) position;
-        int colonne = pos.getColonne();
-
-        char[][] grille = plateau.getGrille();
-
-        for (int i = 0; i < 6; i++) {
-            System.out.print("| ");
-            for (int j = 0; j < 7; j++) {
-                char c = grille[i][j];
-
-                if (j + 1 == colonne && c == ' ') {
-                    // C'est la colonne choisie et elle est vide : afficher temporairement
-                    System.out.print("(" + symbole + ") ");
-                } else if (c == ' ') {
-                    System.out.print("  ");
-                } else {
-                    System.out.print(c + " ");
-                }
-            }
-            System.out.println("|");
-        }
-
-        System.out.print("| ");
-        for (int j = 1; j <= 7; j++) {
-            System.out.print(j + " ");
-        }
-        System.out.println("|");
     }
 
     public void afficherMessageFin() {

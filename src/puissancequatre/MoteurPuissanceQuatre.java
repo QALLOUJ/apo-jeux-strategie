@@ -36,16 +36,17 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
 
             // Vérifier que la colonne n'est pas pleine
             PlateauPuissanceQuatre plateau = (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
-            return !plateau.estColonnePleine(colonne - 1); // -1 car l'index commence à 0
+            return !plateau.estColonnePleine(colonne);
 
         } catch (NumberFormatException e) {
             return false;
         }
     }
 
+
     @Override
     protected Position analyserAction(String action) {
         int colonne = Integer.parseInt(action.trim());
-        return new PositionPuissanceQuatre(colonne - 1); // -1 car l'index commence à 0
+        return new PositionPuissanceQuatre(colonne);
     }
 }

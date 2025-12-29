@@ -3,7 +3,9 @@ package puissancequatre;
 import moteur.Plateau;
 import moteur.Position;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class PlateauPuissanceQuatre implements Plateau {
 
@@ -34,15 +36,22 @@ public class PlateauPuissanceQuatre implements Plateau {
 
     @Override
     public void placerPion(Position position, char symboleJoueur) {
-        if (!estVide(position))
-            throw new IllegalArgumentException("Colonne invalide ou pleine");
-
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
-        int colonne = pos.getColonneIndex();
+        int colonne = pos.getColonneIndex(); // 1-based
 
+        // 1️⃣ Vérifier que la colonne n'est pas pleine
+        if (estColonnePleine(colonne)) {
+            throw new IllegalArgumentException("Colonne pleine");
+        }
+
+        // 2️⃣ Trouver la première ligne vide (gravité)
         int ligne = obtenirPositionSommet(colonne);
+
+        // 3️⃣ Placer le pion
         grille[ligne][colonne - 1] = symboleJoueur;
     }
+
+
 
     @Override
     public boolean estPlein() {
@@ -78,8 +87,39 @@ public class PlateauPuissanceQuatre implements Plateau {
             sb.append("|\n");
         }
 
-        sb.append("  1 2 3 4 5 6 7 ");
+        sb.append("| 1 2 3 4 5 6 7 |");
         return sb.toString();
+    }
+
+    @Override
+    public String obtenirRepresentationApercu(Position position, char symbole) {
+        PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
+        int colonne = pos.getColonneIndex();
+        int ligneVide = obtenirPositionSommet(colonne);
+
+        if (ligneVide == -1) return "Colonne pleine !\n" + obtenirRepresentation();
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < LIGNES; i++) {
+            sb.append("| ");
+            for (int j = 0; j < COLONNES; j++) {
+                if (i == ligneVide && j == colonne - 1) {
+                    sb.append(">").append(symbole).append("< ");
+                } else {
+                    char c = grille[i][j];
+                    sb.append(c == ' ' ? " . " : " " + c + " ").append(" ");
+                }
+            }
+            sb.append("|\n");
+        }
+        sb.append("|  1   2   3   4   5   6   7  |");
+        return sb.toString();
+    }
+
+    @Override
+    public String obtenirRepresentationGagnante(List<Position> positionsGagnantes) {
+        return "!! Representation gagnante à implémenter !!";
     }
 
     public boolean estColonnePleine(int colonne) {

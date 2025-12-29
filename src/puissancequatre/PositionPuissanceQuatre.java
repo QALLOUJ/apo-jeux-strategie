@@ -30,9 +30,8 @@ public class PositionPuissanceQuatre extends Position {
      * Retourne l'index de la colonne (0-6) pour les tableaux
      */
     public int getColonneIndex() {
-        return colonne - 1; // Convertit 1-7 en 0-6
+        return colonne;
     }
-
 
     @Override
     public boolean estValide() {

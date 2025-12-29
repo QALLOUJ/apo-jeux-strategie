@@ -1,5 +1,9 @@
 package moteur;
 
+import java.util.List;
+
+
+
 /**
  * Interface définissant les méthodes d'affichage pour un jeu.
  * Cette interface permet de séparer la logique d'affichage de la logique du jeu,
@@ -39,7 +43,7 @@ public interface Affichage {
      * @param joueur Le joueur gagnant
      * @param plateau Le plateau final avec la configuration gagnante
      */
-    void afficherGagnant(Joueur joueur, Plateau plateau);
+    void afficherGagnant(Joueur joueur, Plateau plateau, List<Position> positionsGagnantes);
 
     /**
      * Affiche le message indiquant que la partie est nulle.
@@ -56,7 +60,7 @@ public interface Affichage {
      * @param joueur Le joueur dont c'est le tour
      */
     void afficherTourJoueur(Joueur joueur);
-    void afficherAperçuCoup(Plateau plateau, Position position, char symbole);
+    void afficherApercuCoup(Plateau plateau, Position position, char symbole);
     void afficherMenuPrincipal();
     void afficherErreurChoixInvalide();
     void afficherMessageFin();
