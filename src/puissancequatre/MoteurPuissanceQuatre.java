@@ -21,7 +21,7 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
     @Override
     protected void initialiserEtatJeu() {
         PlateauPuissanceQuatre plateau = new PlateauPuissanceQuatre();
-        this.etatJeu = new EtatPuissanceQuatre(plateau, joueurs, LONGUEUR_GAGNANTE);
+        this.etatJeu = new EtatPuissanceQuatre(plateau, joueurs);
     }
 
     @Override

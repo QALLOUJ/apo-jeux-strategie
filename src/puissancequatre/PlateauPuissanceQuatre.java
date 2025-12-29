@@ -196,7 +196,6 @@ public class PlateauPuissanceQuatre implements Plateau {
     public int getColonnes() {
         return COLONNES;
     }
-    @Override
     public String obtenirApercu(Position position, char symbole) {
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
         int colonne = pos.getColonneIndex();

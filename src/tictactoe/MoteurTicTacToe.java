@@ -20,7 +20,7 @@ public class MoteurTicTacToe extends MoteurDeJeu {
     @Override
     protected void initialiserEtatJeu() {
         PlateauTicTacToe plateau = new PlateauTicTacToe();
-        this.etatJeu = new EtatTicTacToe(plateau, joueurs, LONGUEUR_GAGNANTE);
+        this.etatJeu = new EtatTicTacToe(plateau, joueurs);
     }
 
     @Override

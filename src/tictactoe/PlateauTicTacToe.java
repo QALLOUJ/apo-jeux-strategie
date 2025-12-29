@@ -171,7 +171,6 @@ public class PlateauTicTacToe implements Plateau {
     }
 
     // 3. Pour la confirmation de placement dans MoteurDeJeu
-    @Override
     public String obtenirApercu(Position position, char symbole) {
         if (!estPositionValide(position)) {
             return "Position invalide !\n" + obtenirRepresentation();
