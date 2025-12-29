@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 /**
- * Implémentation concrète de EtatJeu pour le jeu du Tic-Tac-Toe.
+ * Implémentation concrète de EtatJeu pour le jeu du Tic-Tac-Toe
  *
  * Gère l'état complet d'une partie de Tic-Tac-Toe :
  * - La mise à jour du plateau après chaque coup

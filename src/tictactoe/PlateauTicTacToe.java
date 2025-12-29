@@ -103,7 +103,7 @@ public class PlateauTicTacToe implements Plateau {
                 grille[i][j] = ' ';
     }
     /**
-     * Vérifie s'il y a une victoire pour un symbole donné.
+     * Vérifie s'il y a une victoire pour un symbole donné
      * Retourne la liste des positions formant l'alignement gagnant.
      *
      * @param symbole Le symbole à vérifier ('X' ou 'O')

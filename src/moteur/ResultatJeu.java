@@ -45,7 +45,7 @@ public enum ResultatJeu {
     }
 
     /**
-     * Indique si la partie est terminée.
+
      *
      * @return true si le résultat correspond à une fin de partie,
      *         false si la partie est encore en cours

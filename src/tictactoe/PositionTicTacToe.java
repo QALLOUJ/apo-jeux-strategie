@@ -21,9 +21,7 @@ public class PositionTicTacToe extends Position {
         return numPosition;
     }
 
-    /**
-     * Une position est valide si elle est entre 1 et 9
-     */
+
     @Override
     public boolean estValide() {
         return numPosition >= 1 && numPosition <= 9;

@@ -11,7 +11,7 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
     private static final int LONGUEUR_GAGNANTE = 4;
 
     /**
-     * Constructeur du moteur Puissance-Quatre.
+     * Constructeur du moteur Puissance-Quatre
      */
     public MoteurPuissanceQuatre(Joueur joueur1, Joueur joueur2,
                                  Affichage affichage, LectureEntree lectureEntree) {

@@ -19,7 +19,6 @@ public abstract class Position {
     public abstract boolean estValide();
     
     /**
-     * Compare cette position avec une autre position
      * Deux positions sont égales si elles représentent le même emplacement
      * sur le plateau de jeu.
      * 

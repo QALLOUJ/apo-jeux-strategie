@@ -287,9 +287,6 @@ public class AffichageTerminal implements Affichage {
         }
     }
 
-    /**
-     * Affiche l'aperçu pour Puissance-Quatre avec le pion temporaire entouré de ( )
-     */
     private void afficherAperçuPuissanceQuatre(puissancequatre.PlateauPuissanceQuatre plateau, Position position, char symbole) {
         puissancequatre.PositionPuissanceQuatre pos = (puissancequatre.PositionPuissanceQuatre) position;
         int colonne = pos.getColonne();

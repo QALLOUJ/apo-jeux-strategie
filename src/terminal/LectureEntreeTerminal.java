@@ -16,7 +16,7 @@ public class LectureEntreeTerminal implements LectureEntree {
 
     @Override
     public String lireAction(Joueur joueur) {
-        System.out.print("Joueur " + joueur.getNom() + ", entrez votre coup : ");
+        System.out.print("Joueur " + joueur.getNom() + "  entrez votre coup : ");
         return scanner.nextLine().trim();
     }
 

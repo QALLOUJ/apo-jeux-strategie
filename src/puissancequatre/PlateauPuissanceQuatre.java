@@ -101,7 +101,7 @@ public class PlateauPuissanceQuatre implements Plateau {
     public List<Position> verifierVictoire(char symbole) {
         List<Position> alignement = new ArrayList<>();
 
-        // Vérifier les lignes
+
         for (int i = 0; i < LIGNES; i++) {
             for (int j = 0; j <= COLONNES - GAGNANT_ALIGNEMENT; j++) {
                 boolean gagne = true;

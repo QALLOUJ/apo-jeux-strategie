@@ -33,9 +33,7 @@ public class PositionPuissanceQuatre extends Position {
         return colonne - 1; // Convertit 1-7 en 0-6
     }
 
-    /**
-     * Une position est valide si la colonne est entre 1 et 7
-     */
+
     @Override
     public boolean estValide() {
         return colonne >= 1 && colonne <= 7;

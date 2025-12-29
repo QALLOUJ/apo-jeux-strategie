@@ -3,7 +3,7 @@ package tictactoe;
 import moteur.*;
 
 /**
- * Moteur de jeu spécifique au Tic-Tac-Toe.
+ * Moteur de jeu spécifique au Tic-Tac-Toe
  */
 public class MoteurTicTacToe extends MoteurDeJeu {
     private static final int TAILLE = 3;

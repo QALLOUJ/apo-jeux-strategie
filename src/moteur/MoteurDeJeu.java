@@ -112,7 +112,7 @@ public abstract class MoteurDeJeu {
 
                 } else {
                     // ======================
-                    // ❌ 3️⃣ → ANNULÉ
+
                     // ======================
                     affichage.afficherMessage("↩️ Coup annulé. Rejouez !");
                     affichage.afficherMessage("");

@@ -9,8 +9,7 @@ import puissancequatre.MoteurPuissanceQuatre;
 import java.util.Scanner;
 
 /**
- * Classe principale qui lance le programme de jeu.
- *
+
  * Permet de choisir entre Tic-Tac-Toe et Puissance-Quatre,
  * crée les joueurs et démarre la partie.
  */

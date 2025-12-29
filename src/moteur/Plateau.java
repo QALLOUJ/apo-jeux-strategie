@@ -47,11 +47,6 @@ public interface Plateau {
      */
     char getCase(Position position);
 
-    /**
-     * Retourne une représentation textuelle du plateau.
-     *
-     * @return état actuel du plateau sous forme de chaîne de caractères
-     */
     String obtenirRepresentation();
     String obtenirApercu(Position position, char symbole);
 
