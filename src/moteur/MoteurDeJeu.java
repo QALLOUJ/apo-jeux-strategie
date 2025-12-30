@@ -47,22 +47,23 @@ public abstract class MoteurDeJeu {
         affichage.afficherMessage("Joueur 2 : " + joueurs.get(1).toString());
         affichage.afficherMessage("");
 
-        // 🔹 Demander le nombre de parties
-        LectureEntree lectureEntree = new LectureEntreeTerminal(); // ou autre implémentation
-        AffichageTerminal affichage = new AffichageTerminal();
+        int nbParties = ((AffichageTerminal) affichage).demanderNbParties();
 
-
-// Appelle la méthode sur l'instance
-        int nbParties = affichage.demanderNbParties();
-
+        // Variable pour l'alternance
+        int indexJoueurQuiCommence = 0; // 0 = joueur 1, 1 = joueur 2
 
         for (int partie = 1; partie <= nbParties; partie++) {
             affichage.afficherMessage("=== Partie " + partie + " ===");
             initialiserEtatJeu();
 
-            // Réinitialiser le joueur courant au début de chaque partie
-            indexJoueurCourant = 0;
+            // === ALTERNANCE : Qui commence cette partie ? ===
+            indexJoueurCourant = indexJoueurQuiCommence;
             joueurCourant = joueurs.get(indexJoueurCourant);
+
+            // Afficher qui commence
+            affichage.afficherMessage(joueurCourant.getNom() +
+                    " (" + joueurCourant.getSymbole() + ") commence !");
+            affichage.afficherMessage("");
 
             while (!etatJeu.estPartieTerminee()) {
                 affichage.afficherPlateau(etatJeu.obtenirPlateau());
@@ -81,11 +82,16 @@ public abstract class MoteurDeJeu {
             affichage.afficherMessage("Score actuel : " + joueurs.get(0).getNom() + " = " + scores[0]
                     + " | " + joueurs.get(1).getNom() + " = " + scores[1]);
             affichage.afficherMessage("");
+
+            // === PRÉPARER LA PROCHAINE PARTIE : Alternance ===
+            indexJoueurQuiCommence = (indexJoueurQuiCommence + 1) % 2; // 0→1, 1→0
         }
 
         affichage.afficherMessage("=== Session terminée ===");
-        affichage.afficherVainqueurSession(joueurs.get(0), scores[0], joueurs.get(1), scores[1]);
-
+        ((AffichageTerminal) affichage).afficherVainqueurSession(
+                joueurs.get(0), scores[0],
+                joueurs.get(1), scores[1]
+        );
 
     }
 
@@ -123,14 +129,13 @@ public abstract class MoteurDeJeu {
                     continue;
                 }
 
-                // 🎯 Prévisualisation
+
                 affichage.afficherApercuCoup(etatJeu.obtenirPlateau(), position, joueurCourant.getSymbole());
 
                 affichage.afficherMessage("Confirmer le coup ? (Entrée = OUI / autre = NON)");
                 String confirmation = lectureEntree.lireAction(joueurCourant);
 
                 if (confirmation.isEmpty()) {
-                    // ✔️ Coup confirmé
                     etatJeu.mettreAJourEtat(position, joueurCourant.getSymbole());
                     affichage.afficherMessage("✓ Coup joué avec succès !");
                     affichage.afficherMessage("");
