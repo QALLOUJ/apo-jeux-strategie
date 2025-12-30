@@ -4,6 +4,8 @@ import moteur.*;
 import java.util.List;
 
 
+import java.util.Scanner;
+
 /**
  * Implémentation de l'interface Affichage pour un affichage dans le terminal.
  * Cette classe utilise System.out pour afficher les informations du jeu
@@ -276,5 +278,51 @@ public class AffichageTerminal implements Affichage {
         afficherMessage("2. Puissance-Quatre");
         afficherMessage("");
     }
+    public int demanderNbParties() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Voulez-vous enchaîner plusieurs parties ? (Entrée = Oui / autre = Non)");
+        String reponse = scanner.nextLine();
+
+        if (reponse.isEmpty()) { // Entrée = Oui
+            System.out.println("Combien de parties voulez-vous jouer ?");
+            String nbPartiesStr = scanner.nextLine();
+            try {
+                int nb = Integer.parseInt(nbPartiesStr);
+                return nb < 1 ? 1 : nb;
+            } catch (NumberFormatException e) {
+                return 1; // par défaut si mauvaise saisie
+            }
+        }
+        return 1; // par défaut si pas voulu enchaîner
+    }
+    /**
+     * Affiche le vainqueur final de la session avec le score total
+     */
+    public void afficherVainqueurSession(Joueur joueur1, int score1, Joueur joueur2, int score2) {
+        System.out.println();
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║        VAINQUEUR DE LA SESSION !       ║");
+        System.out.println("╚════════════════════════════════════════╝");
+        System.out.println();
+
+        // Déterminer le vainqueur
+        if (score1 > score2) {
+            System.out.println("🏆 " + joueur1.getNom() + " remporte la session ! 🏆");
+        } else if (score2 > score1) {
+            System.out.println("🏆 " + joueur2.getNom() + " remporte la session ! 🏆");
+        } else {
+            System.out.println("🤝 Session terminée sur une égalité parfaite ! 🤝");
+        }
+
+        System.out.println();
+        System.out.println("=== SCORE FINAL ===");
+        System.out.println(joueur1.getNom() + " : " + score1 + " points");
+        System.out.println(joueur2.getNom() + " : " + score2 + " points");
+        System.out.println();
+    }
+
+
+
 
 }

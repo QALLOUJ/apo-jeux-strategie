@@ -1,15 +1,17 @@
 package moteur;
+
 import java.util.List;
 import java.util.ArrayList;
-
+import terminal.AffichageTerminal;
+import terminal.LectureEntreeTerminal;
 
 /**
  * Classe abstraite représentant le moteur générique d'un jeu au tour par tour.
- * Cette classe gère le déroulement complet d'une partie :
- * - L'alternance des tours entre les joueurs
- * - La lecture et validation des actions
- * - L'affichage de l'état du jeu
- * - La détection de la fin de partie
+ * Gère le déroulement complet d'une partie :
+ * - Alternance des tours entre les joueurs
+ * - Lecture et validation des actions
+ * - Affichage de l'état du jeu
+ * - Détection de la fin de partie
  *
  * Les jeux spécifiques (Tic-Tac-Toe, Puissance-Quatre, etc.) héritent de cette classe
  * et implémentent les méthodes abstraites selon leurs règles propres.
@@ -22,6 +24,7 @@ public abstract class MoteurDeJeu {
     protected EtatJeu etatJeu;
     protected Affichage affichage;
     protected LectureEntree lectureEntree;
+    protected int[] scores; // scores cumulés pour plusieurs parties
 
     public MoteurDeJeu(Joueur joueur1, Joueur joueur2,
                        Affichage affichage, LectureEntree lectureEntree) {
@@ -35,6 +38,8 @@ public abstract class MoteurDeJeu {
 
         this.affichage = affichage;
         this.lectureEntree = lectureEntree;
+
+        this.scores = new int[2]; // initialisés à 0
     }
 
     public void demarrerJeu() {
@@ -42,22 +47,54 @@ public abstract class MoteurDeJeu {
         affichage.afficherMessage("Joueur 2 : " + joueurs.get(1).toString());
         affichage.afficherMessage("");
 
-        initialiserEtatJeu();
+        // 🔹 Demander le nombre de parties
+        LectureEntree lectureEntree = new LectureEntreeTerminal(); // ou autre implémentation
+        AffichageTerminal affichage = new AffichageTerminal();
 
-        while (!etatJeu.estPartieTerminee()) {
-            affichage.afficherPlateau(etatJeu.obtenirPlateau());
-            jouerTour();
+
+// Appelle la méthode sur l'instance
+        int nbParties = affichage.demanderNbParties();
+
+
+        for (int partie = 1; partie <= nbParties; partie++) {
+            affichage.afficherMessage("=== Partie " + partie + " ===");
+            initialiserEtatJeu();
+
+            // Réinitialiser le joueur courant au début de chaque partie
+            indexJoueurCourant = 0;
+            joueurCourant = joueurs.get(indexJoueurCourant);
+
+            while (!etatJeu.estPartieTerminee()) {
+                affichage.afficherPlateau(etatJeu.obtenirPlateau());
+                jouerTour();
+            }
+
+            afficherResultatFinal();
+
+            // Mettre à jour le score si gagnant
+            Joueur gagnant = etatJeu.obtenirGagnant();
+            if (gagnant != null) {
+                int idx = joueurs.indexOf(gagnant);
+                scores[idx]++;
+            }
+
+            affichage.afficherMessage("Score actuel : " + joueurs.get(0).getNom() + " = " + scores[0]
+                    + " | " + joueurs.get(1).getNom() + " = " + scores[1]);
+            affichage.afficherMessage("");
         }
 
-        afficherResultatFinal();
+        affichage.afficherMessage("=== Session terminée ===");
+        affichage.afficherVainqueurSession(joueurs.get(0), scores[0], joueurs.get(1), scores[1]);
+
+
     }
 
     /**
      * Gestion d’un tour de jeu avec :
-     *  - lecture du coup
-     *  - vérification
-     *  - prévisualisation
-     *  - confirmation
+     * - lecture du coup
+     * - vérification
+     * - prévisualisation
+     * - confirmation
      */
     protected void jouerTour() {
         affichage.afficherTourJoueur(joueurCourant);
@@ -86,30 +123,19 @@ public abstract class MoteurDeJeu {
                     continue;
                 }
 
-                // =========================
-                // 🎯 1️⃣ → PRÉVISUALISATION
-                // =========================
-
-                // Afficher l'aperçu avec le pion temporaire en évidence
+                // 🎯 Prévisualisation
                 affichage.afficherApercuCoup(etatJeu.obtenirPlateau(), position, joueurCourant.getSymbole());
 
-                affichage.afficherMessage(
-                        "Confirmer le coup ? (Entrée = OUI / autre = NON)");
+                affichage.afficherMessage("Confirmer le coup ? (Entrée = OUI / autre = NON)");
                 String confirmation = lectureEntree.lireAction(joueurCourant);
 
                 if (confirmation.isEmpty()) {
-                    // ======================
-                    // ✔️ 2️⃣ → CONFIRMÉ
-                    // ======================
+                    // ✔️ Coup confirmé
                     etatJeu.mettreAJourEtat(position, joueurCourant.getSymbole());
                     affichage.afficherMessage("✓ Coup joué avec succès !");
                     affichage.afficherMessage("");
                     coupConfirme = true;
-
                 } else {
-                    // ======================
-
-                    // ======================
                     affichage.afficherMessage("↩️ Coup annulé. Rejouez !");
                     affichage.afficherMessage("");
                 }
@@ -124,6 +150,7 @@ public abstract class MoteurDeJeu {
             changerJoueur();
         }
     }
+
     protected void changerJoueur() {
         indexJoueurCourant = (indexJoueurCourant + 1) % joueurs.size();
         joueurCourant = joueurs.get(indexJoueurCourant);
@@ -133,17 +160,14 @@ public abstract class MoteurDeJeu {
         Joueur gagnant = etatJeu.obtenirGagnant();
 
         if (gagnant != null) {
-            // Récupérer les positions gagnantes
             List<Position> positionsGagnantes = etatJeu.obtenirPositionsGagnantes();
-
-            // Afficher le gagnant avec le plateau gagnant
             affichage.afficherGagnant(gagnant, etatJeu.obtenirPlateau(), positionsGagnantes);
-
         } else if (etatJeu.estPartieNulle()) {
             affichage.afficherPlateau(etatJeu.obtenirPlateau());
             affichage.afficherPartieNulle();
         }
     }
+
     // ========= MÉTHODES ABSTRAITES =========
     protected abstract void initialiserEtatJeu();
     protected abstract boolean estActionValide(String action);
