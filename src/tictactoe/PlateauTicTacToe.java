@@ -146,18 +146,22 @@ public class PlateauTicTacToe implements Plateau {
             sb.append("| ");
             for (int j = 0; j < TAILLE; j++) {
                 char c = grille[i][j];
+                String caseStr;
 
                 if (estGagnant[i][j]) {
-                    // Case gagnante : mettre entre parenthèses
-                    sb.append("(").append(c).append(") ");
+                    // Case gagnante : 3 caractères
+                    caseStr = "(" + c + ")";
                 } else if (c == ' ') {
-                    int numCase = i * TAILLE + j + 1;
-                    sb.append(numCase).append(" ");
+                    // Case vide : 3 caractères centrées
+                    caseStr = " . ";
                 } else {
-                    sb.append(c).append(" ");
+                    // Case normale : 3 caractères centrées
+                    caseStr = " " + c + " ";
                 }
+
+                sb.append(caseStr);
             }
-            sb.append("|\n");
+            sb.append(" |\n");
         }
 
         return sb.toString();
@@ -178,33 +182,49 @@ public class PlateauTicTacToe implements Plateau {
      *         ou une liste vide s'il n'y a pas de victoire
      */
     public List<Position> verifierVictoire(char symbole) {
-        List<Position> alignement = new ArrayList<>();
+        // Utiliser un Set pour éviter les doublons si un pion fait partie de plusieurs alignements
+        Set<Position> positionsGagnantes = new HashSet<>();
 
-        // Vérifier les lignes
+        // Vérifier toutes les lignes
         for (int i = 0; i < TAILLE; i++) {
-            if (alignementGagnant(grille[i][0], grille[i][1], grille[i][2], symbole, alignement, i, 0, 0, 1)) {
-                return alignement;
-            }
+            alignementGagnant(grille[i][0], grille[i][1], grille[i][2], symbole, positionsGagnantes, i, 0, 0, 1);
         }
 
-        // Vérifier les colonnes
+        // Vérifier toutes les colonnes
         for (int j = 0; j < TAILLE; j++) {
-            if (alignementGagnant(grille[0][j], grille[1][j], grille[2][j], symbole, alignement, 0, j, 1, 0)) {
-                return alignement;
-            }
+            alignementGagnant(grille[0][j], grille[1][j], grille[2][j], symbole, positionsGagnantes, 0, j, 1, 0);
         }
 
         // Vérifier la diagonale principale
-        if (alignementGagnant(grille[0][0], grille[1][1], grille[2][2], symbole, alignement, 0, 0, 1, 1)) {
-            return alignement;
-        }
+        alignementGagnant(grille[0][0], grille[1][1], grille[2][2], symbole, positionsGagnantes, 0, 0, 1, 1);
 
         // Vérifier la diagonale secondaire
-        if (alignementGagnant(grille[0][2], grille[1][1], grille[2][0], symbole, alignement, 0, 2, 1, -1)) {
-            return alignement;
-        }
+        alignementGagnant(grille[0][2], grille[1][1], grille[2][0], symbole, positionsGagnantes, 0, 2, 1, -1);
 
-        return alignement;
+        // Retourner toutes les positions gagnantes détectées
+        return new ArrayList<>(positionsGagnantes);
+    }
+
+    /**
+     * Ajoute au Set les positions d'un alignement gagnant s'il existe
+     *
+     * @param c1, c2, c3 : les cases à vérifier
+     * @param symbole : symbole du joueur ('X' ou 'O')
+     * @param positionsGagnantes : Set pour stocker toutes les positions gagnantes
+     * @param startLigne, startColonne : position de départ
+     * @param deltaLigne, deltaColonne : direction (ligne et colonne) pour parcourir l'alignement
+     */
+    private void alignementGagnant(char c1, char c2, char c3, char symbole,
+                                   Set<Position> positionsGagnantes,
+                                   int startLigne, int startColonne,
+                                   int deltaLigne, int deltaColonne) {
+        if (c1 == symbole && c2 == symbole && c3 == symbole) {
+            for (int k = 0; k < 3; k++) {
+                int ligne = startLigne + k * deltaLigne;
+                int colonne = startColonne + k * deltaColonne;
+                positionsGagnantes.add(new PositionTicTacToe(ligne * TAILLE + colonne + 1));
+            }
+        }
     }
 
     /**
