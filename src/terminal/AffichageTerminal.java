@@ -276,4 +276,5 @@ public class AffichageTerminal implements Affichage {
         afficherMessage("2. Puissance-Quatre");
         afficherMessage("");
     }
+
 }

@@ -38,10 +38,6 @@ public abstract class MoteurDeJeu {
     }
 
     public void demarrerJeu() {
-        affichage.afficherMessage("╔════════════════════════════════════════╗");
-        affichage.afficherMessage("║       DÉBUT DE LA PARTIE !             ║");
-        affichage.afficherMessage("╚════════════════════════════════════════╝");
-        affichage.afficherMessage("");
         affichage.afficherMessage("Joueur 1 : " + joueurs.get(0).toString());
         affichage.afficherMessage("Joueur 2 : " + joueurs.get(1).toString());
         affichage.afficherMessage("");
@@ -137,17 +133,17 @@ public abstract class MoteurDeJeu {
         Joueur gagnant = etatJeu.obtenirGagnant();
 
         if (gagnant != null) {
-            affichage.afficherGagnant(
-                    gagnant,
-                    etatJeu.obtenirPlateau(),
-                    etatJeu.obtenirPositionsGagnantes()
-            );
+            // Récupérer les positions gagnantes
+            List<Position> positionsGagnantes = etatJeu.obtenirPositionsGagnantes();
+
+            // Afficher le gagnant avec le plateau gagnant
+            affichage.afficherGagnant(gagnant, etatJeu.obtenirPlateau(), positionsGagnantes);
+
         } else if (etatJeu.estPartieNulle()) {
             affichage.afficherPlateau(etatJeu.obtenirPlateau());
             affichage.afficherPartieNulle();
         }
     }
-
     // ========= MÉTHODES ABSTRAITES =========
     protected abstract void initialiserEtatJeu();
     protected abstract boolean estActionValide(String action);

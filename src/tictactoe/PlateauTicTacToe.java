@@ -130,31 +130,32 @@ public class PlateauTicTacToe implements Plateau {
 
     @Override
     public String obtenirRepresentationGagnante(List<Position> positionsGagnantes) {
-        Set<Integer> positions = new HashSet<>();
-
-        for (Position p : positionsGagnantes) {
-            PositionTicTacToe pos = (PositionTicTacToe) p;
-            positions.add(pos.getNumPosition());
+        // Convertir les positions gagnantes en indices
+        boolean[][] estGagnant = new boolean[TAILLE][TAILLE];
+        for (Position pos : positionsGagnantes) {
+            PositionTicTacToe posTTT = (PositionTicTacToe) pos;
+            int num = posTTT.getNumPosition();
+            int ligne = (num - 1) / TAILLE;
+            int colonne = (num - 1) % TAILLE;
+            estGagnant[ligne][colonne] = true;
         }
 
         StringBuilder sb = new StringBuilder();
 
         for (int i = 0; i < TAILLE; i++) {
-            sb.append("|");
+            sb.append("| ");
             for (int j = 0; j < TAILLE; j++) {
-                int numCase = i * TAILLE + j + 1;
                 char c = grille[i][j];
 
-                if (positions.contains(numCase)) {
-                    // 👉 mise en évidence
-                    sb.append("(").append(c).append(")");
-                } else if (c == ' ' || c == '\0') {
-                    sb.append(" " + numCase +  " ");
+                if (estGagnant[i][j]) {
+                    // Case gagnante : mettre entre parenthèses
+                    sb.append("(").append(c).append(") ");
+                } else if (c == ' ') {
+                    int numCase = i * TAILLE + j + 1;
+                    sb.append(numCase).append(" ");
                 } else {
-                    sb.append(" " + c + " ");
+                    sb.append(c).append(" ");
                 }
-
-                sb.append(" ");
             }
             sb.append("|\n");
         }
