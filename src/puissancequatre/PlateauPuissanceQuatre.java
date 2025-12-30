@@ -180,7 +180,7 @@ public class PlateauPuissanceQuatre implements Plateau {
                 grille[i][j] = ' ';
     }
     public List<Position> verifierVictoire(char symbole) {
-        List<Position> alignement = new ArrayList<>();
+        List<Position> alignements = new ArrayList<>();
 
         // Vérifier lignes
         for (int i = 0; i < LIGNES; i++) {
@@ -194,9 +194,9 @@ public class PlateauPuissanceQuatre implements Plateau {
                 }
                 if (gagne) {
                     for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
-                        alignement.add(new PositionPuissanceQuatre(i + 1, j + k + 1)); // ligne, colonne
+                        PositionPuissanceQuatre pos = new PositionPuissanceQuatre(i + 1, j + k + 1);
+                        if (!alignements.contains(pos)) alignements.add(pos);
                     }
-                    return alignement;
                 }
             }
         }
@@ -213,14 +213,14 @@ public class PlateauPuissanceQuatre implements Plateau {
                 }
                 if (gagne) {
                     for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
-                        alignement.add(new PositionPuissanceQuatre(i + k + 1, j + 1)); // ✅ ligne change, colonne fixe
+                        PositionPuissanceQuatre pos = new PositionPuissanceQuatre(i + k + 1, j + 1);
+                        if (!alignements.contains(pos)) alignements.add(pos);
                     }
-                    return alignement;
                 }
             }
         }
 
-        // Vérifier diagonale descendante (\)
+        // Vérifier diagonales descendantes (\)
         for (int i = 0; i <= LIGNES - GAGNANT_ALIGNEMENT; i++) {
             for (int j = 0; j <= COLONNES - GAGNANT_ALIGNEMENT; j++) {
                 boolean gagne = true;
@@ -232,14 +232,14 @@ public class PlateauPuissanceQuatre implements Plateau {
                 }
                 if (gagne) {
                     for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
-                        alignement.add(new PositionPuissanceQuatre(i + k + 1, j + k + 1));
+                        PositionPuissanceQuatre pos = new PositionPuissanceQuatre(i + k + 1, j + k + 1);
+                        if (!alignements.contains(pos)) alignements.add(pos);
                     }
-                    return alignement;
                 }
             }
         }
 
-        // Vérifier diagonale montante (/)
+        // Vérifier diagonales montantes (/)
         for (int i = GAGNANT_ALIGNEMENT - 1; i < LIGNES; i++) {
             for (int j = 0; j <= COLONNES - GAGNANT_ALIGNEMENT; j++) {
                 boolean gagne = true;
@@ -251,15 +251,16 @@ public class PlateauPuissanceQuatre implements Plateau {
                 }
                 if (gagne) {
                     for (int k = 0; k < GAGNANT_ALIGNEMENT; k++) {
-                        alignement.add(new PositionPuissanceQuatre(i - k + 1, j + k + 1)); // ✅ ligne descend, colonne avance
+                        PositionPuissanceQuatre pos = new PositionPuissanceQuatre(i - k + 1, j + k + 1);
+                        if (!alignements.contains(pos)) alignements.add(pos);
                     }
-                    return alignement;
                 }
             }
         }
 
-        return alignement;
+        return alignements;
     }
+
 
     public char[][] getGrille() {
         return grille;
