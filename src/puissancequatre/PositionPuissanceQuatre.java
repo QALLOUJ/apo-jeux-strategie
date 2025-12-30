@@ -10,14 +10,15 @@ import moteur.Position;
 public class PositionPuissanceQuatre extends Position {
 
     private final int colonne; // Stocke 1-7
+    private final int ligne;
 
-    public PositionPuissanceQuatre(int colonne) {
-        // Validation : l'utilisateur doit entrer 1-7
-        if (colonne < 1 || colonne > 7) {
-            throw new IllegalArgumentException("Colonne doit être entre 1 et 7");
-        }
-        this.colonne = colonne; // Stocke 1-7
+    public PositionPuissanceQuatre(int ligne, int colonne) {
+        this.ligne = ligne;
+        if (colonne < 1 || colonne > 7) throw new IllegalArgumentException("Colonne 1-7");
+        this.colonne = colonne;
     }
+
+    public int getLigne() { return ligne; }
 
     /**
      * Retourne la colonne choisie (1-7) pour l'affichage

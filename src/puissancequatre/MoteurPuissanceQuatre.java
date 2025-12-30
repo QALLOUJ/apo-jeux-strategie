@@ -46,7 +46,14 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
 
     @Override
     protected Position analyserAction(String action) {
-        int colonne = Integer.parseInt(action.trim());
-        return new PositionPuissanceQuatre(colonne);
+        int colonne = Integer.parseInt(action.trim()); // 1-7
+        PlateauPuissanceQuatre plateau = (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
+
+        // Trouver la première ligne vide dans la colonne
+        int ligne = plateau.obtenirPositionSommet(colonne);
+
+        // Créer la position avec ligne et colonne
+        return new PositionPuissanceQuatre(ligne,colonne);
     }
+
 }
