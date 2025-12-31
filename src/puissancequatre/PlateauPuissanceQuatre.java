@@ -72,48 +72,73 @@ public class PlateauPuissanceQuatre implements Plateau {
         for (int i = 0; i < LIGNES; i++) {
             sb.append("| ");
             for (int j = 0; j < COLONNES; j++) {
-                sb.append(grille[i][j] == ' ' ? ". " : grille[i][j] + " ");
+                char c = grille[i][j];
+                sb.append(String.format("%-2s", (c == ' ' ? "." : String.valueOf(c)))).append(" ");
             }
             sb.append("|\n");
         }
-        sb.append("| 1 2 3 4 5 6 7 |");
+
+        sb.append("| ");
+        for (int i = 1; i <= COLONNES; i++)
+            sb.append(i).append("  ");
+        sb.append("|");
+
         return sb.toString();
     }
 
+
     @Override
     public String obtenirRepresentationApercu(Position position, char symbole) {
+
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
         int col = pos.getColonne();
         int ligne = obtenirPositionSommet(col);
 
-        if (ligne == -1) {
+        if (ligne == -1)
             return "Colonne pleine !\n" + obtenirRepresentation();
-        }
 
         StringBuilder sb = new StringBuilder();
 
         for (int i = 0; i < LIGNES; i++) {
-            sb.append("| ");
+            sb.append("|");
             for (int j = 0; j < COLONNES; j++) {
-                if (i == ligne && j == col - 1) {
+
+                if (i == ligne && j == col - 1)
                     sb.append(">").append(symbole).append("< ");
-                } else {
-                    sb.append(grille[i][j] == ' ' ? ". " : grille[i][j] + " ");
+                else {
+                    char c = grille[i][j];
+                    if (c == ' ')
+                        sb.append(" .  ");
+                    else
+                        sb.append(" ").append(c).append("  ");
                 }
             }
             sb.append("|\n");
         }
-        sb.append("| 1 2 3 4 5 6 7 |");
+
+        sb.append("|");
+        for (int c = 1; c <= COLONNES; c++) {
+            sb.append(" ").append(c).append("  ");
+        }
+        sb.append("|");
+
         return sb.toString();
     }
 
+
+
     @Override
     public String obtenirRepresentationGagnante(List<Position> positionsGagnantes) {
-        boolean[][] gagnant = new boolean[LIGNES][COLONNES];
+        boolean[][] estGagnant = new boolean[LIGNES][COLONNES];
 
-        for (Position p : positionsGagnantes) {
-            PositionPuissanceQuatre pos = (PositionPuissanceQuatre) p;
-            gagnant[pos.getLigne() - 1][pos.getColonne() - 1] = true;
+        // Marquer toutes les positions gagnantes
+        for (Position pos : positionsGagnantes) {
+            if (pos instanceof PositionPuissanceQuatre) {
+                PositionPuissanceQuatre p = (PositionPuissanceQuatre) pos;
+                int ligne = p.getLigne() - 1;
+                int colonne = p.getColonne() - 1;
+                estGagnant[ligne][colonne] = true;
+            }
         }
 
         StringBuilder sb = new StringBuilder();
@@ -122,17 +147,31 @@ public class PlateauPuissanceQuatre implements Plateau {
             sb.append("| ");
             for (int j = 0; j < COLONNES; j++) {
                 char c = grille[i][j];
-                if (gagnant[i][j]) {
-                    sb.append("(").append(c).append(") ");
+                String caseStr;
+
+                if (estGagnant[i][j]) {
+                    caseStr = "(" + c + ") ";   // gagnant
+                } else if (c == ' ') {
+                    caseStr = " .  ";           // vide, centré
                 } else {
-                    sb.append(c == ' ' ? ". " : c + " ");
+                    caseStr = " " + c + "  ";   // normal, centré
                 }
+
+                sb.append(caseStr);
             }
             sb.append("|\n");
         }
-        sb.append("| 1 2 3 4 5 6 7 |");
+        sb.append("| ");
+        for (int j = 1; j <= COLONNES; j++) {
+            sb.append(" " + j + "  ");
+        }
+        sb.append("|");
+
         return sb.toString();
     }
+
+
+
 
     // ===================== LOGIQUE =====================
 
