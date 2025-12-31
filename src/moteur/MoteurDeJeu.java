@@ -109,7 +109,17 @@ public abstract class MoteurDeJeu {
         while (!coupConfirme) {
             try {
                 // Lire l'action
-                String actionStr = lectureEntree.lireAction(joueurCourant);
+                String actionStr;
+
+if (joueurCourant instanceof JoueurIA) {
+    // 🤖 IA joue toute seule
+    actionStr = joueurCourant.jouer(etatJeu.obtenirPlateau());
+    affichage.afficherMessage("IA joue : " + actionStr);
+} else {
+    // 👤 Joueur humain
+    actionStr = lectureEntree.lireAction(joueurCourant);
+}
+
 
                 // Vérifier syntaxiquement
                 if (!estActionValide(actionStr)) {
@@ -133,7 +143,14 @@ public abstract class MoteurDeJeu {
                 affichage.afficherApercuCoup(etatJeu.obtenirPlateau(), position, joueurCourant.getSymbole());
 
                 affichage.afficherMessage("Confirmer le coup ? (Entrée = OUI / autre = NON)");
-                String confirmation = lectureEntree.lireAction(joueurCourant);
+                String confirmation;
+
+if (joueurCourant instanceof JoueurIA) {
+    confirmation = ""; // l'IA confirme automatiquement
+} else {
+    confirmation = lectureEntree.lireAction(joueurCourant);
+}
+
 
                 if (confirmation.isEmpty()) {
                     etatJeu.mettreAJourEtat(position, joueurCourant.getSymbole());

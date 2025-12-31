@@ -2,17 +2,10 @@ package puissancequatre;
 
 import moteur.*;
 
-/**
- * Moteur de jeu spécifique au Puissance-Quatre.
- */
 public class MoteurPuissanceQuatre extends MoteurDeJeu {
-    private static final int LIGNES = 6;
-    private static final int COLONNES = 7;
-    private static final int LONGUEUR_GAGNANTE = 4;
 
-    /**
-     * Constructeur du moteur Puissance-Quatre
-     */
+    private static final int COLONNES = 7;
+
     public MoteurPuissanceQuatre(Joueur joueur1, Joueur joueur2,
                                  Affichage affichage, LectureEntree lectureEntree) {
         super(joueur1, joueur2, affichage, lectureEntree);
@@ -24,36 +17,41 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
         this.etatJeu = new EtatPuissanceQuatre(plateau, joueurs);
     }
 
+    // =====================================================
+    // ✅ VALIDATION : utilisateur → 1..7 UNIQUEMENT
+    // =====================================================
     @Override
     protected boolean estActionValide(String action) {
         try {
-            int colonne = Integer.parseInt(action.trim());
+            int colUser = Integer.parseInt(action.trim()); // 1..7
 
-            // Vérifier que c'est entre 1 et 7
-            if (colonne < 1 || colonne > COLONNES) {
-                return false;
-            }
+            if (colUser < 1 || colUser > COLONNES) return false;
 
-            // Vérifier que la colonne n'est pas pleine
-            PlateauPuissanceQuatre plateau = (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
-            return !plateau.estColonnePleine(colonne);
+            PlateauPuissanceQuatre plateau =
+                    (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
+
+            // ⚠️ conversion FAITE ICI : 1..7 → 0..6
+            return !plateau.estColonnePleine(colUser);
 
         } catch (NumberFormatException e) {
             return false;
         }
     }
 
-
+    // =====================================================
+    // ✅ ANALYSE : conversion UNIQUE
+    // =====================================================
     @Override
     protected Position analyserAction(String action) {
-        int colonne = Integer.parseInt(action.trim()); // 1-7
-        PlateauPuissanceQuatre plateau = (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
 
-        // Trouver la première ligne vide dans la colonne
-        int ligne = plateau.obtenirPositionSommet(colonne);
+        int colUser = Integer.parseInt(action.trim()); // 1..7
 
-        // Créer la position avec ligne et colonne
-        return new PositionPuissanceQuatre(ligne,colonne);
+        PlateauPuissanceQuatre plateau =
+                (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
+
+        int ligne = plateau.obtenirPositionSommet(colUser);
+
+        // ⚠️ PositionPuissanceQuatre ATTEND 1..7
+        return new PositionPuissanceQuatre(ligne + 1, colUser);
     }
-
 }
