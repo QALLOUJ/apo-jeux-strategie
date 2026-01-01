@@ -1,30 +1,31 @@
 package moteur;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.ArrayList;
 import terminal.AffichageTerminal;
-import terminal.LectureEntreeTerminal;
 
 /**
- * Classe abstraite représentant le moteur générique d'un jeu au tour par tour.
- * Gère le déroulement complet d'une partie :
- * - Alternance des tours entre les joueurs
- * - Lecture et validation des actions
- * - Affichage de l'état du jeu
- * - Détection de la fin de partie
- *
- * Les jeux spécifiques (Tic-Tac-Toe, Puissance-Quatre, etc.) héritent de cette classe
- * et implémentent les méthodes abstraites selon leurs règles propres.
+ * Moteur générique pour jeux au tour par tour
+ * Implémente Serializable pour supporter la sauvegarde/chargement
  */
-public abstract class MoteurDeJeu {
+public abstract class MoteurDeJeu implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     protected Joueur joueurCourant;
     protected List<Joueur> joueurs;
     protected int indexJoueurCourant;
     protected EtatJeu etatJeu;
-    protected Affichage affichage;
-    protected LectureEntree lectureEntree;
-    protected int[] scores; // scores cumulés pour plusieurs parties
+
+    protected transient Affichage affichage;
+    protected transient LectureEntree lectureEntree;
+
+    protected int[] scores;
+
+    // Informations de suivi des parties
+    protected int nbPartiesTotal;
+    protected int partieActuelle;
+    protected int indexJoueurQuiCommence;
 
     public MoteurDeJeu(Joueur joueur1, Joueur joueur2,
                        Affichage affichage, LectureEntree lectureEntree) {
@@ -39,31 +40,47 @@ public abstract class MoteurDeJeu {
         this.affichage = affichage;
         this.lectureEntree = lectureEntree;
 
-        this.scores = new int[2]; // initialisés à 0
+        this.scores = new int[2];
+        this.indexJoueurQuiCommence = 0;
+    }
+
+    /**
+     * Reconnecter les objets transient (affichage, lectureEntree) après chargement
+     */
+    public void reconnecterInterfaces(Affichage affichage, LectureEntree lectureEntree) {
+        this.affichage = affichage;
+        this.lectureEntree = lectureEntree;
+
+        // Reconnecter les joueurs humains
+        for (Joueur j : joueurs) {
+            if (j instanceof JoueurHumain) {
+                ((JoueurHumain) j).setLectureEntree(lectureEntree);
+            }
+        }
     }
 
     public void demarrerJeu() {
-        affichage.afficherMessage("Joueur 1 : " + joueurs.get(0).toString());
-        affichage.afficherMessage("Joueur 2 : " + joueurs.get(1).toString());
+        affichage.afficherMessage("Joueur 1 : " + joueurs.get(0));
+        affichage.afficherMessage("Joueur 2 : " + joueurs.get(1));
         affichage.afficherMessage("");
 
-        int nbParties = ((AffichageTerminal) affichage).demanderNbParties();
+        nbPartiesTotal = ((AffichageTerminal) affichage).demanderNbParties();
+        partieActuelle = 1;
+        indexJoueurQuiCommence = 0;
 
-        // Variable pour l'alternance
-        int indexJoueurQuiCommence = 0; // 0 = joueur 1, 1 = joueur 2
+        for (int partie = 1; partie <= nbPartiesTotal; partie++) {
 
-        for (int partie = 1; partie <= nbParties; partie++) {
-            affichage.afficherMessage("=== Partie " + partie + " ===");
+            affichage.afficherMessage("=== Partie " + partie + " / " + nbPartiesTotal + " ===");
             initialiserEtatJeu();
 
-            // === ALTERNANCE : Qui commence cette partie ? ===
             indexJoueurCourant = indexJoueurQuiCommence;
             joueurCourant = joueurs.get(indexJoueurCourant);
 
-            // Afficher qui commence
             affichage.afficherMessage(joueurCourant.getNom() +
                     " (" + joueurCourant.getSymbole() + ") commence !");
             affichage.afficherMessage("");
+
+            partieActuelle = partie;
 
             while (!etatJeu.estPartieTerminee()) {
                 affichage.afficherPlateau(etatJeu.obtenirPlateau());
@@ -72,105 +89,97 @@ public abstract class MoteurDeJeu {
 
             afficherResultatFinal();
 
-            // Mettre à jour le score si gagnant
             Joueur gagnant = etatJeu.obtenirGagnant();
             if (gagnant != null) {
                 int idx = joueurs.indexOf(gagnant);
                 scores[idx]++;
             }
 
-            affichage.afficherMessage("Score actuel : " + joueurs.get(0).getNom() + " = " + scores[0]
-                    + " | " + joueurs.get(1).getNom() + " = " + scores[1]);
+            affichage.afficherMessage(
+                    "Score : " + joueurs.get(0).getNom() + " = " + scores[0]
+                            + " | " + joueurs.get(1).getNom() + " = " + scores[1]);
             affichage.afficherMessage("");
 
-            // === PRÉPARER LA PROCHAINE PARTIE : Alternance ===
-            indexJoueurQuiCommence = (indexJoueurQuiCommence + 1) % 2; // 0→1, 1→0
+            indexJoueurQuiCommence = (indexJoueurQuiCommence + 1) % 2;
         }
 
         affichage.afficherMessage("=== Session terminée ===");
-        ((AffichageTerminal) affichage).afficherVainqueurSession(
-                joueurs.get(0), scores[0],
-                joueurs.get(1), scores[1]
-        );
+        ((AffichageTerminal) affichage)
+                .afficherVainqueurSession(
+                        joueurs.get(0), scores[0],
+                        joueurs.get(1), scores[1]);
 
+        // Supprimer la sauvegarde puisque la session est terminée
+        Sauvegarde.supprimerSauvegarde();
     }
 
-    /**
-     * Gestion d’un tour de jeu avec :
-     * - lecture du coup
-     * - vérification
-     * - prévisualisation
-     * - confirmation
-     */
     protected void jouerTour() {
         affichage.afficherTourJoueur(joueurCourant);
         boolean coupConfirme = false;
 
         while (!coupConfirme) {
             try {
-                // Lire l'action
                 String actionStr;
 
-if (joueurCourant instanceof JoueurIA) {
-    // 🤖 IA joue toute seule
-    actionStr = joueurCourant.jouer(etatJeu.obtenirPlateau());
-    affichage.afficherMessage("IA joue : " + actionStr);
-} else {
-    // 👤 Joueur humain
-    actionStr = lectureEntree.lireAction(joueurCourant);
-}
+                if (joueurCourant instanceof JoueurIA) {
+                    actionStr = joueurCourant.jouer(etatJeu.obtenirPlateau());
+                    affichage.afficherMessage("IA joue : " + actionStr);
+                } else {
+                    actionStr = lectureEntree.lireAction(joueurCourant);
+                }
 
+                // 🔥 SAUVEGARDE - Appui sur "save"
+                if (actionStr.equalsIgnoreCase("save")) {
+                    affichage.afficherMessage("💾 Sauvegarde en cours...");
+                    affichage.afficherMessage("✅ Partie sauvegardée avec succès !");
+                    affichage.afficherMessage("À bientôt ! Vous pourrez reprendre la partie au prochain lancement.");
+                    Sauvegarde.sauvegarder(this);
+                    System.exit(0);
+                }
 
-                // Vérifier syntaxiquement
                 if (!estActionValide(actionStr)) {
-                    affichage.afficherMessage("❌ Action invalide ! Veuillez réessayer.");
-                    affichage.afficherMessage("");
+                    affichage.afficherMessage("❌ Action invalide !");
                     continue;
                 }
 
-                // Convertir en position
                 Position position = analyserAction(actionStr);
 
-                // Vérifier plateau valide & case libre
                 if (!etatJeu.obtenirPlateau().estPositionValide(position)
                         || !etatJeu.obtenirPlateau().estVide(position)) {
-                    affichage.afficherMessage("❌ Coup impossible sur cette case !");
-                    affichage.afficherMessage("");
+                    affichage.afficherMessage("❌ Coup impossible !");
                     continue;
                 }
 
+                affichage.afficherApercuCoup(
+                        etatJeu.obtenirPlateau(),
+                        position,
+                        joueurCourant.getSymbole()
+                );
 
-                affichage.afficherApercuCoup(etatJeu.obtenirPlateau(), position, joueurCourant.getSymbole());
+                String confirmation = "";
 
-                affichage.afficherMessage("Confirmer le coup ? (Entrée = OUI / autre = NON)");
-                String confirmation;
+                if (!(joueurCourant instanceof JoueurIA)) {
+                    affichage.afficherMessage("Confirmer ? (Entrée = Oui / autre = Non)");
+                    confirmation = lectureEntree.lireAction(joueurCourant);
+                }
 
-if (joueurCourant instanceof JoueurIA) {
-    confirmation = ""; // l'IA confirme automatiquement
-} else {
-    confirmation = lectureEntree.lireAction(joueurCourant);
-}
-
-
-                if (confirmation.isEmpty()) {
+                if (confirmation.trim().isEmpty()) {
+                    // ======= CONFIRMATION =======
                     etatJeu.mettreAJourEtat(position, joueurCourant.getSymbole());
-                    affichage.afficherMessage("✓ Coup joué avec succès !");
-                    affichage.afficherMessage("");
+                    affichage.afficherMessage("✓ Coup confirmé et joué !");
                     coupConfirme = true;
                 } else {
-                    affichage.afficherMessage("↩️ Coup annulé. Rejouez !");
-                    affichage.afficherMessage("");
+                    // ======= ANNULATION =======
+                    affichage.afficherMessage("↩️ Coup annulé, rejouez !");
                 }
+
 
             } catch (Exception e) {
                 affichage.afficherMessage("❌ Erreur : " + e.getMessage());
-                affichage.afficherMessage("");
             }
         }
 
-        if (!etatJeu.estPartieTerminee()) {
-            changerJoueur();
-        }
+        if (!etatJeu.estPartieTerminee()) changerJoueur();
     }
 
     protected void changerJoueur() {
@@ -180,23 +189,115 @@ if (joueurCourant instanceof JoueurIA) {
 
     protected void afficherResultatFinal() {
         Joueur gagnant = etatJeu.obtenirGagnant();
-
         if (gagnant != null) {
-            List<Position> positionsGagnantes = etatJeu.obtenirPositionsGagnantes();
-            affichage.afficherGagnant(gagnant, etatJeu.obtenirPlateau(), positionsGagnantes);
+            List<Position> pos = etatJeu.obtenirPositionsGagnantes();
+            affichage.afficherGagnant(gagnant, etatJeu.obtenirPlateau(), pos);
         } else if (etatJeu.estPartieNulle()) {
             affichage.afficherPlateau(etatJeu.obtenirPlateau());
             affichage.afficherPartieNulle();
         }
     }
 
-    // ========= MÉTHODES ABSTRAITES =========
+    /**
+     * Nettoie les objets transient avant sauvegarde
+     */
+    public void nettoyerTransient() {
+        this.affichage = null;
+        this.lectureEntree = null;
+
+        // Aussi nettoyer les transient des joueurs humains
+        for (Joueur j : joueurs) {
+            if (j instanceof JoueurHumain) {
+                ((JoueurHumain) j).nettoyerTransient();
+            }
+        }
+    }
+
+    /**
+     * Reprend une partie sauvegardée sans réinitialiser l'état du jeu
+     * Utilisée quand on charge une sauvegarde
+     */
+    public void reprendrePartie() {
+        affichage.afficherMessage("Joueur 1 : " + joueurs.get(0));
+        affichage.afficherMessage("Joueur 2 : " + joueurs.get(1));
+        affichage.afficherMessage("");
+
+        // Afficher les informations de la session
+        affichage.afficherMessage("📊 REPRISE DE SESSION");
+        affichage.afficherMessage("─".repeat(50));
+        affichage.afficherMessage("Nombre total de parties : " + nbPartiesTotal);
+        affichage.afficherMessage("Partie en cours : " + partieActuelle + " / " + nbPartiesTotal);
+        affichage.afficherMessage("");
+        affichage.afficherMessage("📈 SCORE ACTUEL :");
+        affichage.afficherMessage("  " + joueurs.get(0).getNom() + " = " + scores[0] + " point(s)");
+        affichage.afficherMessage("  " + joueurs.get(1).getNom() + " = " + scores[1] + " point(s)");
+        affichage.afficherMessage("─".repeat(50));
+        affichage.afficherMessage("💾 Reprise de la partie sauvegardée...");
+        affichage.afficherMessage("");
+
+        // Boucle pour finir les parties restantes
+        for (int partie = partieActuelle; partie <= nbPartiesTotal; partie++) {
+
+            if (partie > partieActuelle) {
+                // Nouvelle partie (pas la première reprise)
+                affichage.afficherMessage("");
+                affichage.afficherMessage("=== Partie " + partie + " / " + nbPartiesTotal + " ===");
+                initialiserEtatJeu();
+
+                // Alterner qui commence
+                indexJoueurQuiCommence = (indexJoueurQuiCommence + 1) % 2;
+                indexJoueurCourant = indexJoueurQuiCommence;
+                joueurCourant = joueurs.get(indexJoueurCourant);
+
+                affichage.afficherMessage(joueurCourant.getNom() +
+                        " (" + joueurCourant.getSymbole() + ") commence !");
+                affichage.afficherMessage("");
+            }
+
+            // Continue la partie sans reinitialiser si c'est la première (reprise)
+            while (!etatJeu.estPartieTerminee()) {
+                affichage.afficherPlateau(etatJeu.obtenirPlateau());
+                jouerTour();
+            }
+
+            afficherResultatFinal();
+
+            Joueur gagnant = etatJeu.obtenirGagnant();
+            if (gagnant != null) {
+                int idx = joueurs.indexOf(gagnant);
+                scores[idx]++;
+            }
+
+            affichage.afficherMessage(
+                    "Score : " + joueurs.get(0).getNom() + " = " + scores[0]
+                            + " | " + joueurs.get(1).getNom() + " = " + scores[1]);
+            affichage.afficherMessage("");
+
+            partieActuelle = partie;
+        }
+
+        affichage.afficherMessage("=== Session terminée ===");
+        ((AffichageTerminal) affichage)
+                .afficherVainqueurSession(
+                        joueurs.get(0), scores[0],
+                        joueurs.get(1), scores[1]);
+
+        // Supprimer la sauvegarde puisque la session est terminée
+        Sauvegarde.supprimerSauvegarde();
+    }
+
     protected abstract void initialiserEtatJeu();
     protected abstract boolean estActionValide(String action);
     protected abstract Position analyserAction(String action);
 
-    // ========= GETTERS =========
-    public Joueur obtenirJoueurCourant() { return joueurCourant; }
     public EtatJeu obtenirEtatJeu() { return etatJeu; }
-    public List<Joueur> obtenirJoueurs() { return joueurs; }
+    public void setAffichage(Affichage affichage) {
+        this.affichage = affichage;
+    }
+    public void setLectureEntree(LectureEntree lectureEntree) {
+        this.lectureEntree = lectureEntree;
+    }
+    public List<Joueur> getJoueurs() {
+        return joueurs;
+    }
 }

@@ -3,10 +3,12 @@ package puissancequatre;
 import moteur.Plateau;
 import moteur.Position;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlateauPuissanceQuatre implements Plateau {
+public class PlateauPuissanceQuatre implements Plateau, Serializable {
+    private static final long serialVersionUID = 1L;
 
     private static final int LIGNES = 6;
     private static final int COLONNES = 7;

@@ -1,5 +1,6 @@
 package moteur;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -10,7 +11,8 @@ import java.util.List;
  * @version 1.0
  * @since Java 21
  */
-public abstract class EtatJeu {
+public abstract class EtatJeu implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     /** Le plateau de jeu sur lequel se déroule la partie */
     protected Plateau plateau;

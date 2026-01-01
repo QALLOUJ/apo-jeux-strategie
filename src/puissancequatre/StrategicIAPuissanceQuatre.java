@@ -1,9 +1,11 @@
 package puissancequatre;
 
 import moteur.*;
+
+import java.io.Serializable;
 import java.util.*;
 
-public class StrategicIAPuissanceQuatre extends StrategicIA {
+public class StrategicIAPuissanceQuatre extends StrategicIA implements Serializable {
 
     private static final int PROFONDEUR = 2;
     private final Random random = new Random();

@@ -1,16 +1,35 @@
 package moteur;
 
-public class JoueurHumain extends Joueur {
+import java.io.Serializable;
 
-    private LectureEntree lecture;
+/**
+ * Représente un joueur humain
+ */
+public class JoueurHumain extends Joueur implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-    public JoueurHumain(String nom, char symbole, LectureEntree lecture) {
+    private transient LectureEntree lectureEntree;
+
+    public JoueurHumain(String nom, char symbole, LectureEntree lectureEntree) {
         super(nom, symbole);
-        this.lecture = lecture;
+        this.lectureEntree = lectureEntree;
+    }
+
+    public void setLectureEntree(LectureEntree lectureEntree) {
+        this.lectureEntree = lectureEntree;
+    }
+
+    public void nettoyerTransient() {
+        this.lectureEntree = null;
     }
 
     @Override
     public String jouer(Plateau plateau) {
-        return lecture.lireAction(this);
+        return lectureEntree.lireAction(this);
+    }
+
+    @Override
+    public String toString() {
+        return super.toString();
     }
 }

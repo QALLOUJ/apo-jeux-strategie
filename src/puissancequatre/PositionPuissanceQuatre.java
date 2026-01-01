@@ -9,6 +9,7 @@ import moteur.Position;
  * colonne : 0..6
  */
 public class PositionPuissanceQuatre extends Position {
+    private static final long serialVersionUID = 1L;
 
     private final int ligne;    // 0..5
     private final int colonne;  // 0..6

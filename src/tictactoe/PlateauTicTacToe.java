@@ -2,13 +2,16 @@ package tictactoe;
 
 import moteur.Plateau;
 import moteur.Position;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
 
 
-public class PlateauTicTacToe implements Plateau {
+public class PlateauTicTacToe implements Plateau, Serializable {
+    private static final long serialVersionUID = 1L;
 
     private static final int TAILLE = 3;
     private static final int GAGNANT_ALIGNEMENT = 3;

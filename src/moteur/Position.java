@@ -1,5 +1,7 @@
 package moteur;
 
+import java.io.Serializable;
+
 /**
  * Classe abstraite représentant une position sur un plateau de jeu.
  * Chaque jeu spécifique doit implémenter sa propre classe de position.
@@ -8,8 +10,10 @@ package moteur;
  * @version 1.0
  * @since Java 21
  */
-public abstract class Position {
-    
+public abstract class Position implements Serializable{
+    private static final long serialVersionUID = 1L;
+
+
     /**
      * Vérifie si la position est valide pour le jeu concerné.
      * Une position valide dépend des règles spécifiques de chaque jeu.

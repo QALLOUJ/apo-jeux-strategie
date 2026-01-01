@@ -2,7 +2,9 @@ package tictactoe;
 
 import moteur.*;
 
-public class StrategicIATicTacToe extends StrategicIA {
+import java.io.Serializable;
+
+public class StrategicIATicTacToe extends StrategicIA implements Serializable {
 
     @Override
     public String choisirAction(Plateau plateau, Joueur ia) {
