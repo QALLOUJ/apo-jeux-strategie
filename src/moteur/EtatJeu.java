@@ -72,4 +72,5 @@ public abstract class EtatJeu implements Serializable {
      * @return Liste des positions gagnantes (vide si pas de victoire)
      */
     public abstract List<Position> obtenirPositionsGagnantes();
+
 }

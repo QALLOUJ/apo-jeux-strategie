@@ -233,23 +233,7 @@ public class PlateauTicTacToe implements Plateau, Serializable {
     /**
      * Méthode privée pour vérifier un alignement
      */
-    private boolean alignementGagnant(char a, char b, char c, char symbole,
-                                      List<Position> alignement, int ligneDeb, int colonneDeb,
-                                      int deltaLigne, int deltaColonne) {
-        if (a == symbole && b == symbole && c == symbole) {
-            alignement.clear();
 
-            for (int i = 0; i < GAGNANT_ALIGNEMENT; i++) {
-                int ligne = ligneDeb + i * deltaLigne;
-                int colonne = colonneDeb + i * deltaColonne;
-                int numPosition = ligne * TAILLE + colonne + 1;
-                alignement.add(new PositionTicTacToe(numPosition));
-            }
-
-            return true;
-        }
-        return false;
-    }
     // 1. Pour l'affichage dans AffichageTerminal
     public char[][] getGrille() {
         return grille;
@@ -260,37 +244,6 @@ public class PlateauTicTacToe implements Plateau, Serializable {
         return TAILLE;
     }
 
-    // 3. Pour la confirmation de placement dans MoteurDeJeu
-    public String obtenirApercu(Position position, char symbole) {
-        if (!estPositionValide(position)) {
-            return "Position invalide !\n" + obtenirRepresentation();
-        }
 
-        PositionTicTacToe pos = (PositionTicTacToe) position;
-        int p = pos.getNumPosition();
-        int ligne = (p - 1) / TAILLE;
-        int colonne = (p - 1) % TAILLE;
 
-        // Vérifier si la case est vide
-        if (grille[ligne][colonne] != ' ') {
-            return "Case déjà occupée !\n" + obtenirRepresentation();
-        }
-
-        StringBuilder sb = new StringBuilder();
-
-        for (int i = 0; i < TAILLE; i++) {
-            sb.append("| ");
-            for (int j = 0; j < TAILLE; j++) {
-                if (i == ligne && j == colonne) {
-                    sb.append(">").append(symbole).append("<");
-                } else {
-                    char c = grille[i][j];
-                    sb.append(c == ' ' ? (i * TAILLE + j + 1) : c).append(" ");
-                }
-            }
-            sb.append("|\n");
-        }
-
-        return sb.toString();
-    }
 }

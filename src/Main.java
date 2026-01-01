@@ -1,8 +1,11 @@
 import moteur.*;
 import terminal.AffichageTerminal;
 import terminal.LectureEntreeTerminal;
+
 import tictactoe.MoteurTicTacToe;
 import puissancequatre.MoteurPuissanceQuatre;
+import tictactoe3d.MoteurTicTacToe3D;
+
 import tictactoe.StrategicIATicTacToe;
 import puissancequatre.StrategicIAPuissanceQuatre;
 
@@ -33,11 +36,12 @@ public class Main {
             Affichage affichage,
             LectureEntree lectureEntree
     ) {
-        if (choixJeu == 1) {
+        if (choixJeu == 1)
             return new MoteurTicTacToe(j1, j2, affichage, lectureEntree);
-        } else {
+        else if (choixJeu == 2)
             return new MoteurPuissanceQuatre(j1, j2, affichage, lectureEntree);
-        }
+        else
+            return new MoteurTicTacToe3D(j1, j2, affichage, lectureEntree);
     }
 
     public static void main(String[] args) {
@@ -46,12 +50,20 @@ public class Main {
         AffichageTerminal affichage = new AffichageTerminal();
         LectureEntreeTerminal lectureEntree = new LectureEntreeTerminal();
 
-        affichage.afficherMenuPrincipal();
-        int choixJeu = lireChoix(scanner, affichage, "Votre choix (1 ou 2) : ");
-        if (choixJeu != 1 && choixJeu != 2) return;
+        // ===== MENU =====
+        System.out.println("===== MENU =====");
+        System.out.println("1. TicTacToe");
+        System.out.println("2. Puissance 4");
+        System.out.println("3. TicTacToe 3D");
+        int choixJeu = lireChoix(scanner, affichage, "Votre choix (1 / 2 / 3) : ");
 
-        // ===== DÉFINIR LE FICHIER DE SAUVEGARDE SELON LE JEU =====
-        String nomJeu = (choixJeu == 1) ? "TicTacToe" : "PuissanceQuatre";
+        if (choixJeu != 1 && choixJeu != 2 && choixJeu != 3)
+            return;
+
+        String nomJeu = (choixJeu == 1) ? "TicTacToe"
+                : (choixJeu == 2) ? "PuissanceQuatre"
+                : "TicTacToe3D";
+
         Sauvegarde.definirFichierSauvegarde(nomJeu);
 
         // ===== TENTATIVE DE CHARGEMENT =====
@@ -66,11 +78,10 @@ public class Main {
                 moteur = Sauvegarde.charger();
 
                 if (moteur != null) {
-                    // ===== RESTAURATION DES OBJETS TRANSIENT =====
                     moteur.reconnecterInterfaces(affichage, lectureEntree);
                     System.out.println("✅ Interfaces reconnectées !");
                 } else {
-                    System.out.println("⚠️ Erreur lors du chargement, nouvelle partie...");
+                    System.out.println("⚠️ Erreur de chargement, nouvelle partie...");
                 }
             }
         }
@@ -78,10 +89,9 @@ public class Main {
         // ===== AUCUNE SAUVEGARDE → NOUVELLE PARTIE =====
         if (moteur == null) {
 
-            affichage.afficherMessage("");
-            affichage.afficherMessage("Mode de jeu :");
-            affichage.afficherMessage("1. Joueur contre Joueur");
-            affichage.afficherMessage("2. Joueur contre IA");
+            System.out.println("\nMode de jeu :");
+            System.out.println("1. Joueur vs Joueur");
+            System.out.println("2. Joueur vs IA");
 
             int mode = lireChoix(scanner, affichage, "Votre choix (1 ou 2) : ");
             if (mode != 1 && mode != 2) return;
@@ -96,31 +106,29 @@ public class Main {
                 joueur2 = new JoueurHumain(nom2, 'O', lectureEntree);
 
             } else {
+
                 String nom1 = lireNomJoueur(scanner, 1);
                 joueur1 = new JoueurHumain(nom1, 'X', lectureEntree);
 
-                if (choixJeu == 1) {
+                if (choixJeu == 1)
                     joueur2 = new JoueurIA("IA", 'O', new StrategicIATicTacToe());
-                } else {
+                else if (choixJeu == 2)
                     joueur2 = new JoueurIA("IA", 'O', new StrategicIAPuissanceQuatre());
-                }
+                else
+                    joueur2 = new JoueurIA("IA", 'O', null); // si pas d'IA 3D
             }
 
             moteur = creerMoteur(choixJeu, joueur1, joueur2, affichage, lectureEntree);
         }
 
-        // ===== LANCEMENT DU JEU =====
-        affichage.afficherMessage("");
+        // ===== LANCEMENT =====
+        System.out.println();
 
-        // Si on reprend une partie sauvegardée, appeler reprendrePartie() au lieu de demarrerJeu()
-        // (moteur != null signifie qu'on a effectivement chargé une sauvegarde)
-        if (moteur != null && moteur.obtenirEtatJeu() != null) {
+        if (moteur.obtenirEtatJeu() != null)
             moteur.reprendrePartie();
-        } else {
+        else
             moteur.demarrerJeu();
-        }
 
-        // ===== FERMETURE =====
         lectureEntree.fermer();
         scanner.close();
         affichage.afficherMessageFin();
