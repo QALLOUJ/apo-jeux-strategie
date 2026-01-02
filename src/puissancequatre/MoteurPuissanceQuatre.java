@@ -16,10 +16,6 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
         PlateauPuissanceQuatre plateau = new PlateauPuissanceQuatre();
         this.etatJeu = new EtatPuissanceQuatre(plateau, joueurs);
     }
-
-    // =====================================================
-    // ✅ VALIDATION : utilisateur → 1..7 UNIQUEMENT
-    // =====================================================
     @Override
     protected boolean estActionValide(String action) {
         try {
@@ -30,17 +26,13 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
             PlateauPuissanceQuatre plateau =
                     (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
 
-            // ⚠️ conversion FAITE ICI : 1..7 → 0..6
+
             return !plateau.estColonnePleine(colUser);
 
         } catch (NumberFormatException e) {
             return false;
         }
     }
-
-    // =====================================================
-    // ✅ ANALYSE : conversion UNIQUE
-    // =====================================================
     @Override
     protected Position analyserAction(String action) {
 
@@ -50,8 +42,6 @@ public class MoteurPuissanceQuatre extends MoteurDeJeu {
                 (PlateauPuissanceQuatre) etatJeu.obtenirPlateau();
 
         int ligne = plateau.obtenirPositionSommet(colUser);
-
-        // ⚠️ PositionPuissanceQuatre ATTEND 1..7
         return new PositionPuissanceQuatre(ligne + 1, colUser);
     }
 }

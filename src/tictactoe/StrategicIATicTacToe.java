@@ -8,19 +8,13 @@ public class StrategicIATicTacToe extends StrategicIA implements Serializable {
 
     @Override
     public String choisirAction(Plateau plateau, Joueur ia) {
-
         PlateauTicTacToe p = (PlateauTicTacToe) plateau;
-
-        // ⚠️ COPIE de la grille (important)
         char[][] grille = copierGrille(p.getGrille());
-
         int meilleurScore = Integer.MIN_VALUE;
         int meilleurCoup = -1;
-
         for (int i = 0; i < 9; i++) {
             int l = i / 3;
             int c = i % 3;
-
             if (grille[l][c] == ' ') {
                 grille[l][c] = ia.getSymbole();
                 int score = minimax(grille, false, ia.getSymbole());
@@ -76,7 +70,7 @@ public class StrategicIATicTacToe extends StrategicIA implements Serializable {
             if (g[0][i] == s && g[1][i] == s && g[2][i] == s) return true;
         }
         return (g[0][0] == s && g[1][1] == s && g[2][2] == s)
-            || (g[0][2] == s && g[1][1] == s && g[2][0] == s);
+                || (g[0][2] == s && g[1][1] == s && g[2][0] == s);
     }
 
     private char[][] copierGrille(char[][] g) {

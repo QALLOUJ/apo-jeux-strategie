@@ -1,13 +1,5 @@
 package puissancequatre;
-
 import moteur.Position;
-
-/**
- * Position interne du Puissance Quatre
- * ⚠️ STOCKAGE 100% 0-based
- * ligne   : 0..5
- * colonne : 0..6
- */
 public class PositionPuissanceQuatre extends Position {
     private static final long serialVersionUID = 1L;
 
@@ -30,13 +22,6 @@ public class PositionPuissanceQuatre extends Position {
     @Override
     public boolean estValide() {
         return ligne >= 0 && ligne < 6 && colonne >= 0 && colonne < 7;
-    }
-
-    @Override
-    public boolean equals(Position autre) {
-        if (!(autre instanceof PositionPuissanceQuatre)) return false;
-        PositionPuissanceQuatre p = (PositionPuissanceQuatre) autre;
-        return ligne == p.ligne && colonne == p.colonne;
     }
 
     @Override

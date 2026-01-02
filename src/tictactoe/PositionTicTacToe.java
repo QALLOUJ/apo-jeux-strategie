@@ -28,13 +28,6 @@ public class PositionTicTacToe extends Position {
     }
 
     @Override
-    public boolean equals(Position autrePos) {
-        if (!(autrePos instanceof PositionTicTacToe)) return false;
-        PositionTicTacToe p = (PositionTicTacToe) autrePos;
-        return this.numPosition == p.numPosition;
-    }
-
-    @Override
     public String toString() {
         return "Case = " + numPosition;
     }

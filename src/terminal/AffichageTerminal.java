@@ -2,52 +2,89 @@ package terminal;
 
 import moteur.*;
 import java.util.List;
-
-
 import java.util.Scanner;
 
 /**
  * Implémentation de l'interface Affichage pour un affichage dans le terminal.
- * Cette classe utilise System.out pour afficher les informations du jeu
- * dans la console avec un formatage soigné et des éléments visuels (cadres, emojis).
- *
- * L'affichage terminal propose :
- * - Des cadres décoratifs pour structurer l'information
- * - Des emojis pour rendre l'affichage plus visuel
- * - Des séparateurs pour améliorer la lisibilité
- * - Des couleurs ANSI (optionnel, commenté dans le code)
- *
- * @author Ashley
- * @version 1.0
  */
 public class AffichageTerminal implements Affichage {
 
-    /**
-     * Largeur des cadres d'affichage (en caractères).
-     */
     private static final int LARGEUR_CADRE = 50;
-
-    /**
-     * Ligne horizontale pour les séparateurs.
-     */
-    private static final String LIGNE_SEPARATEUR = "═".repeat(LARGEUR_CADRE);
-
-    /**
-     * Ligne pour les cadres doubles.
-     */
     private static final String LIGNE_DOUBLE = "════════════════════════════════════════════════";
 
-    // ========== CODES COULEURS ANSI (optionnel) ==========
+    private Scanner scanner;
 
-    // private static final String RESET = "\033[0m";
-    // private static final String ROUGE = "\033[31m";
-    // private static final String VERT = "\033[32m";
-    // private static final String JAUNE = "\033[33m";
-    // private static final String BLEU = "\033[34m";
-    // private static final String MAGENTA = "\033[35m";
-    // private static final String CYAN = "\033[36m";
-    // private static final String GRAS = "\033[1m";
+    public AffichageTerminal() {
+        this.scanner = new Scanner(System.in);
+    }
 
+    // ========== MENUS CENTRALISÉS ==========
+    @Override
+    public void afficherMenuPrincipal() {
+        afficherMessage("╔════════════════════════════════════════╗");
+        afficherMessage("║   BIENVENUE AUX JEUX DE SOCIÉTÉ !      ║");
+        afficherMessage("╚════════════════════════════════════════╝");
+        afficherMessage("");
+        afficherMessage("Choisissez un jeu :");
+        afficherMessage("1. Tic-Tac-Toe");
+        afficherMessage("2. Puissance-Quatre");
+        afficherMessage("3. Tic-Tac-Toe 3D");
+        afficherMessage("");
+    }
+    public int afficherMenuJeux() {
+        afficherMenuPrincipal();
+
+        System.out.print("Votre choix (1 / 2 / 3) : ");
+        try {
+            return Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            afficherErreurChoixInvalide();
+            return -1;
+        }
+    }
+    public int afficherMenuMode() {
+        afficherMessage("\nMode de jeu :");
+        afficherMessage("1. Joueur vs Joueur");
+        afficherMessage("2. Joueur vs IA");
+        afficherMessage("");
+
+        System.out.print("Votre choix (1 ou 2) : ");
+        try {
+            return Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            afficherErreurChoixInvalide();
+            return -1;
+        }
+    }
+    public String demanderNomJoueur(int numero) {
+        System.out.print("Nom du Joueur " + numero + " : ");
+        String nom = scanner.nextLine().trim();
+        return nom.isEmpty() ? "Joueur " + numero : nom;
+    }
+    public boolean demanderRepriseSauvegarde() {
+        afficherMessage("\n💾 Sauvegarde détectée !");
+        System.out.print("Voulez-vous reprendre la partie ? (o/n) : ");
+        String rep = scanner.nextLine().trim();
+        return rep.equalsIgnoreCase("o");
+    }
+    public int demanderNbParties() {
+        afficherMessage("Voulez-vous enchaîner plusieurs parties ? (Entrée = Oui / autre = Non)");
+        String reponse = scanner.nextLine();
+
+        if (reponse.isEmpty()) {
+            afficherMessage("Combien de parties voulez-vous jouer ?");
+            String nbPartiesStr = scanner.nextLine();
+            try {
+                int nb = Integer.parseInt(nbPartiesStr);
+                return nb < 1 ? 1 : nb;
+            } catch (NumberFormatException e) {
+                return 1;
+            }
+        }
+        return 1;
+    }
+
+    // ========== AUTRES MÉTHODES ==========
 
     @Override
     public void afficherPlateau(Plateau plateau) {
@@ -56,10 +93,7 @@ public class AffichageTerminal implements Affichage {
         System.out.println("│" + centrer("PLATEAU DE JEU", LARGEUR_CADRE - 2) + "│");
         System.out.println("└" + "─".repeat(LARGEUR_CADRE - 2) + "┘");
         System.out.println();
-
-        // Afficher le plateau (délégué au plateau lui-même)
-        String representation = plateau.obtenirRepresentation();
-        System.out.println(representation);
+        System.out.println(plateau.obtenirRepresentation());
         System.out.println();
     }
 
@@ -71,34 +105,27 @@ public class AffichageTerminal implements Affichage {
     @Override
     public void afficherGagnant(Joueur joueur, Plateau plateau, List<Position> positionsGagnantes) {
         System.out.println();
-        System.out.println();
-
-        // Cadre supérieur
         System.out.println("╔" + LIGNE_DOUBLE + "╗");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("🎉  VICTOIRE !  🎉", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("╠" + LIGNE_DOUBLE + "╣");
 
-        // Informations du gagnant
         String messageGagnant = "Le joueur " + joueur.getNom() +
                 " (" + joueur.getSymbole() + ") a gagné !";
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer(messageGagnant, LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
 
-        // Cadre inférieur
         System.out.println("╚" + LIGNE_DOUBLE + "╝");
         System.out.println();
 
-        // Afficher le plateau final avec la configuration gagnante
         System.out.println("Configuration finale :");
         System.out.println();
         String representation = plateau.obtenirRepresentationGagnante(positionsGagnantes);
         System.out.println(representation);
         System.out.println();
 
-        // Message de félicitations
         System.out.println("🏆 Félicitations " + joueur.getNom() + " ! 🏆");
         System.out.println();
     }
@@ -106,22 +133,17 @@ public class AffichageTerminal implements Affichage {
     @Override
     public void afficherPartieNulle() {
         System.out.println();
-        System.out.println();
-
-        // Cadre supérieur
         System.out.println("╔" + LIGNE_DOUBLE + "╗");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("⚖️  MATCH NUL !  ⚖️", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("╠" + LIGNE_DOUBLE + "╣");
 
-        // Message
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("Aucun joueur n'a gagné.", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("Le plateau est plein !", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
 
-        // Cadre inférieur
         System.out.println("╚" + LIGNE_DOUBLE + "╝");
         System.out.println();
 
@@ -141,110 +163,7 @@ public class AffichageTerminal implements Affichage {
         System.out.println();
     }
 
-    // ========== MÉTHODES UTILITAIRES ==========
-
-    /**
-     * Centre un texte dans une largeur donnée.
-     * Ajoute des espaces à gauche et à droite pour centrer le texte.
-     *
-     * @param texte Le texte à centrer
-     * @param largeur La largeur totale désirée
-     * @return Le texte centré avec des espaces
-     */
-    private String centrer(String texte, int largeur) {
-        if (texte.length() >= largeur) {
-            return texte.substring(0, largeur);
-        }
-
-        int espacesTotal = largeur - texte.length();
-        int espacesGauche = espacesTotal / 2;
-        int espacesDroite = espacesTotal - espacesGauche;
-
-        return " ".repeat(espacesGauche) + texte + " ".repeat(espacesDroite);
-    }
-
-    /**
-     * Affiche un séparateur visuel.
-     * Utile pour séparer différentes sections de l'affichage.
-     */
-    public void afficherSeparateur() {
-        System.out.println("─".repeat(LARGEUR_CADRE));
-    }
-
-    /**
-     * Efface le terminal (optionnel).
-     * Fonctionne sur la plupart des systèmes Unix/Linux.
-     * Sur Windows, utilisez "cls" au lieu de "clear".
-     */
-    public void effacerEcran() {
-        try {
-            // Pour Unix/Linux/Mac
-            System.out.print("\033[H\033[2J");
-            System.out.flush();
-
-            // Alternative pour Windows (décommentez si nécessaire)
-            // new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-        } catch (Exception e) {
-            // Si l'effacement échoue, on continue sans effacer
-            System.out.println("\n\n\n");
-        }
-    }
-
-    /**
-     * Affiche un message d'erreur formaté.
-     *
-     * @param message Le message d'erreur à afficher
-     */
-    public void afficherErreur(String message) {
-        System.out.println();
-        System.out.println("╔" + LIGNE_DOUBLE + "╗");
-        System.out.println("║" + centrer("❌ ERREUR", LARGEUR_CADRE - 2) + "║");
-        System.out.println("╠" + LIGNE_DOUBLE + "╣");
-        System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
-        System.out.println("║" + centrer(message, LARGEUR_CADRE - 2) + "║");
-        System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
-        System.out.println("╚" + LIGNE_DOUBLE + "╝");
-        System.out.println();
-    }
-
-    /**
-     * Affiche un message de succès formaté.
-     *
-     * @param message Le message de succès à afficher
-     */
-    public void afficherSucces(String message) {
-        System.out.println("✓ " + message);
-    }
-
-    /**
-     * Affiche un titre de section.
-     *
-     * @param titre Le titre à afficher
-     */
-    public void afficherTitre(String titre) {
-        System.out.println();
-        System.out.println("╔" + LIGNE_DOUBLE + "╗");
-        System.out.println("║" + centrer(titre.toUpperCase(), LARGEUR_CADRE - 2) + "║");
-        System.out.println("╚" + LIGNE_DOUBLE + "╝");
-        System.out.println();
-    }
-
-    /**
-     * Affiche un message d'aide ou d'information.
-     *
-     * @param message Le message d'aide
-     */
-    public void afficherAide(String message) {
-        System.out.println("ℹ️  " + message);
-    }
-    /**
-     * Affiche un aperçu du plateau avec le pion temporaire en évidence.
-     * Utilisé pour la confirmation de coup.
-     *
-     * @param plateau Le plateau du jeu
-     * @param position La position choisie
-     * @param symbole Le symbole du joueur ('X' ou 'O')
-     */
+    @Override
     public void afficherApercuCoup(Plateau plateau, Position position, char symbole) {
         System.out.println();
         System.out.println(" Aperçu du coup proposé :");
@@ -252,53 +171,10 @@ public class AffichageTerminal implements Affichage {
         System.out.println("│" + centrer("PLATEAU DE JEU", LARGEUR_CADRE - 2) + "│");
         System.out.println("└" + "─".repeat(LARGEUR_CADRE - 2) + "┘");
         System.out.println();
-
-        // Afficher le plateau avec le pion temporaire en évidence
         System.out.println(plateau.obtenirRepresentationApercu(position, symbole));
-
         System.out.println();
     }
 
-    public void afficherMessageFin() {
-        afficherMessage("");
-        afficherMessage("Merci d'avoir joué ! À bientôt !");
-    }
-
-    public void afficherErreurChoixInvalide() {
-        afficherMessage("❌ Choix invalide ! Veuillez entrer 1 ou 2.");
-    }
-
-    public void afficherMenuPrincipal() {
-        afficherMessage("╔════════════════════════════════════════╗");
-        afficherMessage("║   BIENVENUE AUX JEUX DE SOCIÉTÉ !      ║");
-        afficherMessage("╚════════════════════════════════════════╝");
-        afficherMessage("");
-        afficherMessage("Choisissez un jeu :");
-        afficherMessage("1. Tic-Tac-Toe");
-        afficherMessage("2. Puissance-Quatre");
-        afficherMessage("");
-    }
-    public int demanderNbParties() {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Voulez-vous enchaîner plusieurs parties ? (Entrée = Oui / autre = Non)");
-        String reponse = scanner.nextLine();
-
-        if (reponse.isEmpty()) { // Entrée = Oui
-            System.out.println("Combien de parties voulez-vous jouer ?");
-            String nbPartiesStr = scanner.nextLine();
-            try {
-                int nb = Integer.parseInt(nbPartiesStr);
-                return nb < 1 ? 1 : nb;
-            } catch (NumberFormatException e) {
-                return 1; // par défaut si mauvaise saisie
-            }
-        }
-        return 1; // par défaut si pas voulu enchaîner
-    }
-    /**
-     * Affiche le vainqueur final de la session avec le score total
-     */
     public void afficherVainqueurSession(Joueur joueur1, int score1, Joueur joueur2, int score2) {
         System.out.println();
         System.out.println("╔════════════════════════════════════════╗");
@@ -306,7 +182,6 @@ public class AffichageTerminal implements Affichage {
         System.out.println("╚════════════════════════════════════════╝");
         System.out.println();
 
-        // Déterminer le vainqueur
         if (score1 > score2) {
             System.out.println("🏆 " + joueur1.getNom() + " remporte la session ! 🏆");
         } else if (score2 > score1) {
@@ -322,7 +197,30 @@ public class AffichageTerminal implements Affichage {
         System.out.println();
     }
 
+    public void afficherMessageFin() {
+        afficherMessage("");
+        afficherMessage("Merci d'avoir joué ! À bientôt !");
+    }
 
+    public void afficherErreurChoixInvalide() {
+        afficherMessage("❌ Choix invalide ! Veuillez entrer un nombre valide.");
+    }
 
+    private String centrer(String texte, int largeur) {
+        if (texte.length() >= largeur) {
+            return texte.substring(0, largeur);
+        }
 
+        int espacesTotal = largeur - texte.length();
+        int espacesGauche = espacesTotal / 2;
+        int espacesDroite = espacesTotal - espacesGauche;
+
+        return " ".repeat(espacesGauche) + texte + " ".repeat(espacesDroite);
+    }
+
+    public void fermer() {
+        if (scanner != null) {
+            scanner.close();
+        }
+    }
 }

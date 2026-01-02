@@ -64,18 +64,7 @@ public class PlateauTicTacToe implements Plateau, Serializable {
         return true;
     }
 
-    @Override
-    public char getCase(Position position) {
-        if (!estPositionValide(position))
-            throw new IllegalArgumentException("Position invalide");
 
-        PositionTicTacToe pos = (PositionTicTacToe) position;
-        int p = pos.getNumPosition();
-        int ligne = (p - 1) / TAILLE;
-        int colonne = (p - 1) % TAILLE;
-
-        return grille[ligne][colonne];
-    }
 
     @Override
 

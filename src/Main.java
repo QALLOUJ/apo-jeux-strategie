@@ -8,26 +8,9 @@ import tictactoe3d.MoteurTicTacToe3D;
 
 import tictactoe.StrategicIATicTacToe;
 import puissancequatre.StrategicIAPuissanceQuatre;
-
-import java.util.Scanner;
+import tictactoe3d.StrategicIA3D;
 
 public class Main {
-
-    private static int lireChoix(Scanner scanner, Affichage affichage, String message) {
-        System.out.print(message);
-        try {
-            return Integer.parseInt(scanner.nextLine().trim());
-        } catch (NumberFormatException e) {
-            affichage.afficherErreurChoixInvalide();
-            return -1;
-        }
-    }
-
-    private static String lireNomJoueur(Scanner scanner, int numero) {
-        System.out.print("Nom du Joueur " + numero + " : ");
-        String nom = scanner.nextLine().trim();
-        return nom.isEmpty() ? "Joueur " + numero : nom;
-    }
 
     private static MoteurDeJeu creerMoteur(
             int choixJeu,
@@ -46,19 +29,14 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
         AffichageTerminal affichage = new AffichageTerminal();
         LectureEntreeTerminal lectureEntree = new LectureEntreeTerminal();
 
-        // ===== MENU =====
-        System.out.println("===== MENU =====");
-        System.out.println("1. TicTacToe");
-        System.out.println("2. Puissance 4");
-        System.out.println("3. TicTacToe 3D");
-        int choixJeu = lireChoix(scanner, affichage, "Votre choix (1 / 2 / 3) : ");
-
-        if (choixJeu != 1 && choixJeu != 2 && choixJeu != 3)
-            return;
+        // ===== CHOIX DU JEU =====
+        int choixJeu;
+        do {
+            choixJeu = affichage.afficherMenuJeux();
+        } while (choixJeu != 1 && choixJeu != 2 && choixJeu != 3);
 
         String nomJeu = (choixJeu == 1) ? "TicTacToe"
                 : (choixJeu == 2) ? "PuissanceQuatre"
@@ -70,44 +48,37 @@ public class Main {
         MoteurDeJeu moteur = null;
 
         if (Sauvegarde.sauvegardeExiste()) {
-            System.out.println("\n💾 Sauvegarde détectée !");
-            System.out.print("Voulez-vous reprendre la partie ? (o/n) : ");
-            String rep = scanner.nextLine().trim();
-
-            if (rep.equalsIgnoreCase("o")) {
+            if (affichage.demanderRepriseSauvegarde()) {
                 moteur = Sauvegarde.charger();
 
                 if (moteur != null) {
                     moteur.reconnecterInterfaces(affichage, lectureEntree);
-                    System.out.println("✅ Interfaces reconnectées !");
+                    affichage.afficherMessage("Interfaces reconnectées !");
                 } else {
-                    System.out.println("⚠️ Erreur de chargement, nouvelle partie...");
+                    affichage.afficherMessage("⚠Erreur de chargement, nouvelle partie...");
                 }
             }
         }
 
-        // ===== AUCUNE SAUVEGARDE → NOUVELLE PARTIE =====
+        // ===== NOUVELLE PARTIE =====
         if (moteur == null) {
 
-            System.out.println("\nMode de jeu :");
-            System.out.println("1. Joueur vs Joueur");
-            System.out.println("2. Joueur vs IA");
-
-            int mode = lireChoix(scanner, affichage, "Votre choix (1 ou 2) : ");
-            if (mode != 1 && mode != 2) return;
+            int mode;
+            do {
+                mode = affichage.afficherMenuMode();
+            } while (mode != 1 && mode != 2);
 
             Joueur joueur1, joueur2;
 
             if (mode == 1) {
-                String nom1 = lireNomJoueur(scanner, 1);
-                String nom2 = lireNomJoueur(scanner, 2);
+                String nom1 = affichage.demanderNomJoueur(1);
+                String nom2 = affichage.demanderNomJoueur(2);
 
                 joueur1 = new JoueurHumain(nom1, 'X', lectureEntree);
                 joueur2 = new JoueurHumain(nom2, 'O', lectureEntree);
 
             } else {
-
-                String nom1 = lireNomJoueur(scanner, 1);
+                String nom1 = affichage.demanderNomJoueur(1);
                 joueur1 = new JoueurHumain(nom1, 'X', lectureEntree);
 
                 if (choixJeu == 1)
@@ -115,22 +86,22 @@ public class Main {
                 else if (choixJeu == 2)
                     joueur2 = new JoueurIA("IA", 'O', new StrategicIAPuissanceQuatre());
                 else
-                    joueur2 = new JoueurIA("IA", 'O', null); // si pas d'IA 3D
+                    joueur2 = new JoueurIA("IA", 'O', new StrategicIA3D());
             }
 
             moteur = creerMoteur(choixJeu, joueur1, joueur2, affichage, lectureEntree);
         }
 
         // ===== LANCEMENT =====
-        System.out.println();
+        affichage.afficherMessage("");
 
         if (moteur.obtenirEtatJeu() != null)
             moteur.reprendrePartie();
         else
             moteur.demarrerJeu();
 
+        affichage.fermer();
         lectureEntree.fermer();
-        scanner.close();
         affichage.afficherMessageFin();
     }
 }

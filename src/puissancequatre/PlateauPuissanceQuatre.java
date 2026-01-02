@@ -59,12 +59,6 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
         return true;
     }
 
-    @Override
-    public char getCase(Position position) {
-        PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
-        return grille[pos.getLigne() - 1][pos.getColonne() - 1];
-    }
-
     // ===================== AFFICHAGE =====================
 
     @Override

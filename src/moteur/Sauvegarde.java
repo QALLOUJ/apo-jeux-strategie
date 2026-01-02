@@ -9,21 +9,14 @@ import java.io.*;
 public class Sauvegarde {
     private static String fichierActuel = null;
 
-    /**
-     * Définit le fichier de sauvegarde selon le type de jeu
-     * @param nomJeu Le nom du jeu (ex: "TicTacToe" ou "PuissanceQuatre")
-     */
     public static void definirFichierSauvegarde(String nomJeu) {
         fichierActuel = "savegame_" + nomJeu + ".dat";
     }
 
-    /**
-     * Sauvegarde le moteur de jeu complet (état + joueurs + tout ce qui est sérialisable)
-     * @param moteur Le moteur de jeu à sauvegarder
-     */
+
     public static void sauvegarder(MoteurDeJeu moteur) {
         if (fichierActuel == null) {
-            System.out.println("❌ Erreur : fichier de sauvegarde non défini !");
+            System.out.println(" Erreur : fichier de sauvegarde non défini !");
             return;
         }
 
@@ -50,7 +43,7 @@ public class Sauvegarde {
      */
     public static MoteurDeJeu charger() {
         if (fichierActuel == null) {
-            System.out.println("❌ Erreur : fichier de sauvegarde non défini !");
+            System.out.println(" Erreur : fichier de sauvegarde non défini !");
             return null;
         }
 

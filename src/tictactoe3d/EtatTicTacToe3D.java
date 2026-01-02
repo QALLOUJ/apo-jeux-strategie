@@ -37,7 +37,7 @@ public class EtatTicTacToe3D extends EtatJeu implements Serializable {
             // Victoire trouvée
             partieTerminee = true;
             positionsGagnantes = alignement;
-            gagnant = trouverJoueur(symbole); // 🔥 DÉFINIR LE GAGNANT ICI
+            gagnant = trouverJoueur(symbole);
         } else if (verifierNul()) {
             // Partie nulle
             partieTerminee = true;
@@ -85,11 +85,6 @@ public class EtatTicTacToe3D extends EtatJeu implements Serializable {
     public Joueur obtenirGagnant() {
         return gagnant;
     }
-
-    public void definirGagnant(Joueur joueur) {
-        this.gagnant = joueur;
-    }
-
     @Override
     public Plateau obtenirPlateau() {
         return plateau;
@@ -100,10 +95,4 @@ public class EtatTicTacToe3D extends EtatJeu implements Serializable {
         return positionsGagnantes;
     }
 
-    public void initialiser() {
-        plateau.initialiser();
-        gagnant = null;
-        partieTerminee = false;
-        positionsGagnantes.clear();
-    }
 }

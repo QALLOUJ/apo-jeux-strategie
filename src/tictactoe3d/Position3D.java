@@ -57,16 +57,8 @@ public class Position3D extends Position implements Serializable {
         return this.niveau == other.niveau &&
                 this.position == other.position;
     }
-
     @Override
     public int hashCode() {
         return (niveau + ":" + position).hashCode();
-    }
-
-    @Override
-    public boolean equals(moteur.Position p) {
-        if (!(p instanceof Position3D)) return false;
-        Position3D other = (Position3D) p;
-        return this.niveau == other.niveau && this.position == other.position;
     }
 }

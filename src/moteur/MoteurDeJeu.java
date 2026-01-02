@@ -150,29 +150,29 @@ public abstract class MoteurDeJeu implements Serializable {
                     continue;
                 }
 
-                affichage.afficherApercuCoup(
-                        etatJeu.obtenirPlateau(),
-                        position,
-                        joueurCourant.getSymbole()
-                );
-
-                String confirmation = "";
-
-                if (!(joueurCourant instanceof JoueurIA)) {
-                    affichage.afficherMessage("Confirmer ? (Entrée = Oui / autre = Non)");
-                    confirmation = lectureEntree.lireAction(joueurCourant);
-                }
-
-                if (confirmation.trim().isEmpty()) {
-                    // ======= CONFIRMATION =======
+                // Pour l'IA, jouer directement sans confirmation
+                if (joueurCourant instanceof JoueurIA) {
                     etatJeu.mettreAJourEtat(position, joueurCourant.getSymbole());
-                    affichage.afficherMessage("✓ Coup confirmé et joué !");
+                    affichage.afficherMessage("✓ Coup joué !");
                     coupConfirme = true;
                 } else {
-                    // ======= ANNULATION =======
-                    affichage.afficherMessage("↩️ Coup annulé, rejouez !");
-                }
+                    // Pour les humains, montrer l'aperçu et demander confirmation
+                    affichage.afficherApercuCoup(
+                            etatJeu.obtenirPlateau(),
+                            position,
+                            joueurCourant.getSymbole()
+                    );
 
+                    String confirmation = lectureEntree.lireAction(joueurCourant);
+
+                    if (confirmation.isEmpty()) {
+                        etatJeu.mettreAJourEtat(position, joueurCourant.getSymbole());
+                        affichage.afficherMessage("✓ Coup joué !");
+                        coupConfirme = true;
+                    } else {
+                        affichage.afficherMessage("↩️ Coup annulé");
+                    }
+                }
 
             } catch (Exception e) {
                 affichage.afficherMessage("❌ Erreur : " + e.getMessage());

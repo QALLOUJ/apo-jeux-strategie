@@ -1,11 +1,4 @@
 package moteur;
-
-/**
- * Énumération représentant les différents résultats possibles d'une partie.
- *
- * Elle permet de savoir si la partie continue, si un joueur a gagné,
- * ou si la partie se termine par un match nul.
- */
 public enum ResultatJeu {
 
     /**
