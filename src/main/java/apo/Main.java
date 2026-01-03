@@ -1,13 +1,13 @@
+package apo;
+
 import moteur.*;
+import puissancequatre.MoteurPuissanceQuatre;
+import puissancequatre.StrategicIAPuissanceQuatre;
 import terminal.AffichageTerminal;
 import terminal.LectureEntreeTerminal;
-
 import tictactoe.MoteurTicTacToe;
-import puissancequatre.MoteurPuissanceQuatre;
-import tictactoe3d.MoteurTicTacToe3D;
-
 import tictactoe.StrategicIATicTacToe;
-import puissancequatre.StrategicIAPuissanceQuatre;
+import tictactoe3d.MoteurTicTacToe3D;
 import tictactoe3d.StrategicIA3D;
 
 public class Main {
