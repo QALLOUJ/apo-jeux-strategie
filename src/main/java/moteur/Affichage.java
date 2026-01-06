@@ -9,5 +9,4 @@ public interface Affichage {
     void afficherApercuCoup(Plateau plateau, Position position, char symbole);
     void afficherMenuPrincipal();
     void afficherErreurChoixInvalide();
-    void afficherMessageFin();
 }

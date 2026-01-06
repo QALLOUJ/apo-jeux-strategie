@@ -297,13 +297,10 @@ public abstract class MoteurDeJeu implements Serializable {
     protected abstract boolean estActionValide(String action);
     protected abstract Position analyserAction(String action);
 
-    public EtatJeu obtenirEtatJeu() { return etatJeu; }
     public void setAffichage(Affichage affichage) {
         this.affichage = affichage;
     }
-    public void setLectureEntree(LectureEntree lectureEntree) {
-        this.lectureEntree = lectureEntree;
-    }
+
     public List<Joueur> getJoueurs() {
         return joueurs;
     }
