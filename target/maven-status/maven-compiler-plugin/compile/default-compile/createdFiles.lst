@@ -1,12 +1,14 @@
 tictactoe3d\StrategicIA3D.class
 tictactoe3d\MoteurTicTacToe3D.class
 puissancequatre\PlateauPuissanceQuatre.class
+reseau\LectureEntreeReseau.class
 tictactoe3d\Plateau3D.class
 moteur\MoteurDeJeu.class
 moteur\JoueurIA.class
 tictactoe\PositionTicTacToe.class
 moteur\Joueur.class
 puissancequatre\StrategicIAPuissanceQuatre.class
+reseau\ClientJeu.class
 puissancequatre\PositionPuissanceQuatre.class
 tictactoe3d\Position3D.class
 apo\Main.class
@@ -15,6 +17,7 @@ moteur\StrategicIA.class
 moteur\EtatJeu.class
 moteur\JoueurHumain.class
 moteur\LectureEntree.class
+reseau\MessageJeu.class
 puissancequatre\EtatPuissanceQuatre.class
 tictactoe3d\EtatTicTacToe3D.class
 moteur\Affichage.class
@@ -26,5 +29,6 @@ moteur\Plateau.class
 moteur\Position.class
 terminal\AffichageTerminal.class
 tictactoe\EtatTicTacToe.class
+reseau\ServeurJeu.class
 tictactoe\StrategicIATicTacToe.class
 puissancequatre\MoteurPuissanceQuatre.class
