@@ -150,10 +150,7 @@ mvn clean package
 mvn exec:java  
 ```
 
-Ou directement avec le JAR :
-```bash
-java -jar target/moteur-jeu-apo-1.0.jar
-```
+
 
 ### Exemple de gameplay
 ```
