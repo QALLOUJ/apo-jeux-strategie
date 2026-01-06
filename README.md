@@ -127,8 +127,8 @@ src/test/java/                # Tests unitaires JUnit
 
 ### Cloner le projet
 ```bash
-git clone https://github.com/votre-username/moteur-jeu-apo.git
-cd moteur-jeu-apo
+git clone https://github.com/PolytechLyon/apo-projet-25-26-3a-chafae-nouha-ashley.git jeu-apo
+cd jeu-apo
 ```
 
 ### Compilation
