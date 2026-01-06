@@ -244,7 +244,7 @@ mvn clean test
 
 ## 🎓 Contexte académique
 
-**École** : Polytech Lyon  [Polytech Lyon]](https://polytech.univ-lyon1.fr/)
+**École** : [Polytech Lyon](https://polytech.univ-lyon1.fr/)  
 **Année** : 3A Informatique  
 **Module** : APO (Programmation Orientée Objet)  
 **Date** : Janvier 2026  
@@ -252,7 +252,6 @@ mvn clean test
 Ce projet a été réalisé à titre pédagogique pour mettre en pratique les concepts de POO.
 
 ---
-
 ## 🚀 Améliorations futures
 
 - [ ] Interface graphique (JavaFX / Swing)
