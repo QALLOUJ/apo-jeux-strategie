@@ -15,21 +15,21 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
     private static final int ALIGNEMENT_GAGNANT = 4;
 
     private final char[][] grille;
-
+    //Constructeur - Initialise la grille vide.
     public PlateauPuissanceQuatre() {
         grille = new char[LIGNES][COLONNES];
         reinitialiser();
     }
 
     // ===================== VALIDATION =====================
-
+    //Vérifie si une colonne est valide (entre 1 et 7)
     @Override
     public boolean estPositionValide(Position position) {
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
         int col = pos.getColonne(); // 1..7
         return col >= 1 && col <= COLONNES;
     }
-
+    //
     @Override
     public boolean estVide(Position position) {
         PositionPuissanceQuatre pos = (PositionPuissanceQuatre) position;
@@ -50,7 +50,7 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
         int ligne = obtenirPositionSommet(col);
         grille[ligne][col - 1] = symbole;
     }
-
+    //Vérifie si toutes les colonnes sont pleines
     @Override
     public boolean estPlein() {
         for (int c = 1; c <= COLONNES; c++) {
@@ -60,7 +60,7 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
     }
 
     // ===================== AFFICHAGE =====================
-
+    //Retourne la représentation actuelle du plateau
     @Override
     public String obtenirRepresentation() {
         StringBuilder sb = new StringBuilder();
@@ -82,7 +82,7 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
         return sb.toString();
     }
 
-
+    //Aperçu avant placement
     @Override
     public String obtenirRepresentationApercu(Position position, char symbole) {
 
@@ -122,7 +122,7 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
     }
 
 
-
+    //Affichage avec positions gagnantes
     @Override
     public String obtenirRepresentationGagnante(List<Position> positionsGagnantes) {
         boolean[][] estGagnant = new boolean[LIGNES][COLONNES];
@@ -170,18 +170,18 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
 
 
     // ===================== LOGIQUE =====================
-
+    // Vérifie si une colonne est pleine
     public boolean estColonnePleine(int col) {
         return grille[0][col - 1] != ' ';
     }
-
+    //Trouve la ligne disponible dans une colonne
     public int obtenirPositionSommet(int col) {
         for (int i = LIGNES - 1; i >= 0; i--) {
             if (grille[i][col - 1] == ' ') return i;
         }
         return -1;
     }
-
+    // Detecte Victoire
     public List<Position> verifierVictoire(char symbole) {
         List<Position> gagnantes = new ArrayList<>();
 
@@ -226,12 +226,12 @@ public class PlateauPuissanceQuatre implements Plateau, Serializable {
     public char[][] getGrille() {
         return grille;
     }
-
+    //Nombre de colonnes
     public int getColonnes() {
         return COLONNES;
     }
+    //
+    //public int getLignes() {
+        //return LIGNES;
 
-    public int getLignes() {
-        return LIGNES;
-    }
 }

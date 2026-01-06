@@ -29,9 +29,7 @@ public enum ResultatJeu {
     }
 
     /**
-     * Retourne la description textuelle du résultat.
-     *
-     * @return description associée au résultat
+     * Retourne la description textuelle du résultat
      */
     public String getDescription() {
         return description;

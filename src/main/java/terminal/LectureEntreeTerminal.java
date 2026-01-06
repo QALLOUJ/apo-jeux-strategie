@@ -34,7 +34,7 @@ public class LectureEntreeTerminal implements LectureEntree {
 
     /**
      * Demande la confirmation du coup.
-     * Entrée vide = oui, autre = non
+     * Entrée vide = oui, autre+Entree = non
      */
     public boolean confirmerCoup() {
         System.out.print("Confirmez-vous votre coup ? (Entrée = oui / autre + Entrée = non) : ");
@@ -44,14 +44,14 @@ public class LectureEntreeTerminal implements LectureEntree {
 
     /**
      * Vérifie que l'action n'est pas vide.
-     * (La validation métier reste dans le moteur)
+     * (La validation  reste dans le moteur)
      */
     public boolean estValide(String action, Plateau plateau) {
         return action != null && !action.isEmpty();
     }
 
     /**
-     * Ferme le scanner proprement.
+     * Ferme le scanner
      */
     public void fermer() {
         if (scanner != null) {

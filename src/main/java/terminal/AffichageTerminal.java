@@ -108,7 +108,7 @@ public class AffichageTerminal implements Affichage {
         System.out.println();
         System.out.println("╔" + LIGNE_DOUBLE + "╗");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
-        System.out.println("║" + centrer("🎉  VICTOIRE !  🎉", LARGEUR_CADRE - 2) + "║");
+        System.out.println("║" + centrer("  VICTOIRE !  ", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("╠" + LIGNE_DOUBLE + "╣");
 
@@ -127,7 +127,7 @@ public class AffichageTerminal implements Affichage {
         System.out.println(representation);
         System.out.println();
 
-        System.out.println("🏆 Félicitations " + joueur.getNom() + " ! 🏆");
+        System.out.println(" Félicitations " + joueur.getNom() + " ! ");
         System.out.println();
     }
 
@@ -136,7 +136,7 @@ public class AffichageTerminal implements Affichage {
         System.out.println();
         System.out.println("╔" + LIGNE_DOUBLE + "╗");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
-        System.out.println("║" + centrer("⚖️  MATCH NUL !  ⚖️", LARGEUR_CADRE - 2) + "║");
+        System.out.println("║" + centrer("  MATCH NUL !  ", LARGEUR_CADRE - 2) + "║");
         System.out.println("║" + centrer("", LARGEUR_CADRE - 2) + "║");
         System.out.println("╠" + LIGNE_DOUBLE + "╣");
 
@@ -148,7 +148,7 @@ public class AffichageTerminal implements Affichage {
         System.out.println("╚" + LIGNE_DOUBLE + "╝");
         System.out.println();
 
-        System.out.println("🤝 Bien joué à tous les deux ! 🤝");
+        System.out.println(" Bien joué à tous les deux ! ");
         System.out.println();
     }
 
@@ -159,7 +159,7 @@ public class AffichageTerminal implements Affichage {
         System.out.println("║" + centrer("TOUR DU JOUEUR", LARGEUR_CADRE - 2) + "║");
         System.out.println("╠" + LIGNE_DOUBLE + "╣");
         String infoJoueur = "➤  " + joueur.getNom() + " (" + joueur.getSymbole() + ")";
-        System.out.println("║" + centrer(infoJoueur, LARGEUR_CADRE - 3) + "║");
+        System.out.println("║" + centrer(infoJoueur, LARGEUR_CADRE - 3) + " ║");
         System.out.println("╚" + LIGNE_DOUBLE + "╝");
         System.out.println();
     }
@@ -184,11 +184,11 @@ public class AffichageTerminal implements Affichage {
         System.out.println();
 
         if (score1 > score2) {
-            System.out.println("🏆 " + joueur1.getNom() + " remporte la session ! 🏆");
+            System.out.println(" " + joueur1.getNom() + " remporte la session ! ");
         } else if (score2 > score1) {
-            System.out.println("🏆 " + joueur2.getNom() + " remporte la session ! 🏆");
+            System.out.println(" " + joueur2.getNom() + " remporte la session ! ");
         } else {
-            System.out.println("🤝 Session terminée sur une égalité parfaite ! 🤝");
+            System.out.println(" Session terminée sur une égalité parfaite ! ");
         }
 
         System.out.println();
@@ -197,14 +197,14 @@ public class AffichageTerminal implements Affichage {
         System.out.println(joueur2.getNom() + " : " + score2 + " points");
         System.out.println();
     }
-
+    @Override
     public void afficherMessageFin() {
         afficherMessage("");
         afficherMessage("Merci d'avoir joué ! À bientôt !");
     }
 
     public void afficherErreurChoixInvalide() {
-        afficherMessage("❌ Choix invalide ! Veuillez entrer un nombre valide.");
+        afficherMessage(" Choix invalide ! Veuillez entrer un nombre valide.");
     }
 
     private String centrer(String texte, int largeur) {

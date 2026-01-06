@@ -146,8 +146,7 @@ public class Main {
                 ClientJeu client = new ClientJeu("localhost", 5000);
                 client.seConnecter(); // Établit la connexion avec le serveur
 
-                // Le client joue en premier localement mais est joueur2 dans la logique globale
-                // (car le serveur est joueur1)
+                // Le client joue en premier
                 joueur1 = new JoueurHumain("Client", 'X', lectureEntree);
                 joueur2 = new JoueurHumain("Serveur", 'O', lectureEntree);
 

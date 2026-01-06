@@ -17,19 +17,19 @@ public class PlateauTicTacToe implements Plateau, Serializable {
     private static final int GAGNANT_ALIGNEMENT = 3;
 
     private final char[][] grille;
-
+    //Constructeur - Initialise la grille vide
     public PlateauTicTacToe() {
         grille = new char[TAILLE][TAILLE];
         reinitialiser();
     }
-
+    //Vérifie si une position (1-9) est valide.
     @Override
     public boolean estPositionValide(Position position) {
         PositionTicTacToe pos = (PositionTicTacToe) position;
         int p = pos.getNumPosition();
         return p >= 1 && p <= 9;
     }
-
+    //Vérifie si une position est vide.
     @Override
     public boolean estVide(Position position) {
         if(!estPositionValide(position)) return false;
@@ -119,7 +119,7 @@ public class PlateauTicTacToe implements Plateau, Serializable {
 
         return sb.toString();
     }
-
+    //Retourne le plateau avec les positions gagnantes
     @Override
     public String obtenirRepresentationGagnante(List<Position> positionsGagnantes) {
         // Convertir les positions gagnantes en indices
@@ -144,10 +144,10 @@ public class PlateauTicTacToe implements Plateau, Serializable {
                     // Case gagnante : 3 caractères
                     caseStr = "(" + c + ")";
                 } else if (c == ' ') {
-                    // Case vide : 3 caractères centrées
+                    // Case vide : 3 caractères
                     caseStr = " . ";
                 } else {
-                    // Case normale : 3 caractères centrées
+                    // Case normale : 3 caractères
                     caseStr = " " + c + " ";
                 }
 
