@@ -264,15 +264,7 @@ Ce projet a été réalisé à titre pédagogique pour mettre en pratique les co
 
 ---
 
-## 📧 Support
 
-Pour toute question ou suggestion, contactez les auteurs ou ouvrez une **issue** sur GitHub.
-
----
-
-<div align="center">
-
-**Projet réalisé avec ❤️ pour l'apprentissage de la POO**
 
 Merci de votre intérêt ! 🎮
 
