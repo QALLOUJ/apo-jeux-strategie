@@ -6,10 +6,6 @@
 
 Moteur de jeu générique en Java – Architecture orientée objet
 
-[![Java](https://img.shields.io/badge/Java-21-orange?logo=java)](https://www.oracle.com/java/)
-[![Maven](https://img.shields.io/badge/Maven-3.8-red?logo=apache-maven)](https://maven.apache.org/)
-[![JUnit5](https://img.shields.io/badge/JUnit-5-green?logo=junit5)](https://junit.org/junit5/)
-[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 </div>
 
