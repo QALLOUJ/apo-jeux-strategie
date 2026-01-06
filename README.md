@@ -244,7 +244,7 @@ mvn clean test
 
 ## 🎓 Contexte académique
 
-**École** : Polytech Lyon  [](https://polytech.univ-lyon1.fr/)
+**École** : Polytech Lyon  [Polytech Lyon]](https://polytech.univ-lyon1.fr/)
 **Année** : 3A Informatique  
 **Module** : APO (Programmation Orientée Objet)  
 **Date** : Janvier 2026  
