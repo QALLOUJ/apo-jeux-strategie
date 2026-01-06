@@ -232,8 +232,8 @@ mvn clean test
 
 ## 👥 Auteurs
 
-| Nom | Rôle | Contact |
-|-----|------|---------|
+| Nom | GITHUB|
+|-----|------|
 | **Chafae Qallouj** | [GitHub](https://github.com/QALLOUJ) |
 | **Ashley Padayodi**|[GitHub](https://github.com/ednashley) |
 | **Nouha Meqdad** |  [GitHub](https://github.com/nouha-20)|
@@ -244,7 +244,7 @@ mvn clean test
 
 ## 🎓 Contexte académique
 
-**École** : Polytech Lyon  
+**École** : Polytech Lyon  [](https://polytech.univ-lyon1.fr/)
 **Année** : 3A Informatique  
 **Module** : APO (Programmation Orientée Objet)  
 **Date** : Janvier 2026  
