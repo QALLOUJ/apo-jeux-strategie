@@ -23,9 +23,30 @@ public class JoueurHumain extends Joueur implements Serializable {
         this.lectureEntree = null;
     }
 
+    /**
+     * Boucle de saisie + confirmation du coup
+     */
     @Override
     public String jouer(Plateau plateau) {
-        return lectureEntree.lireAction(this);
+
+        if (lectureEntree == null) {
+            throw new IllegalStateException("LectureEntree non initialisée");
+        }
+
+        while (true) {
+            //  Demande du coup
+            String action = lectureEntree.lireAction(this);
+
+            //  Demande de confirmation
+            if (lectureEntree instanceof terminal.LectureEntreeTerminal let) {
+                if (let.confirmerCoup()) {
+                    return action; // coup validé
+                }
+            } else {
+                // autre type d'entrée → validation directe
+                return action;
+            }
+        }
     }
 
     @Override

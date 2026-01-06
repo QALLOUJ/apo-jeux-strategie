@@ -46,9 +46,10 @@ public class AffichageTerminal implements Affichage {
         afficherMessage("\nMode de jeu :");
         afficherMessage("1. Joueur vs Joueur");
         afficherMessage("2. Joueur vs IA");
+        afficherMessage("3. Joueur à distance");
         afficherMessage("");
 
-        System.out.print("Votre choix (1 ou 2) : ");
+        System.out.print("Votre choix (1 ou 2 ou 3) : ");
         try {
             return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
@@ -62,13 +63,13 @@ public class AffichageTerminal implements Affichage {
         return nom.isEmpty() ? "Joueur " + numero : nom;
     }
     public boolean demanderRepriseSauvegarde() {
-        afficherMessage("\n💾 Sauvegarde détectée !");
+        afficherMessage("\n Sauvegarde détectée !");
         System.out.print("Voulez-vous reprendre la partie ? (o/n) : ");
         String rep = scanner.nextLine().trim();
         return rep.equalsIgnoreCase("o");
     }
     public int demanderNbParties() {
-        afficherMessage("Voulez-vous enchaîner plusieurs parties ? (Entrée = Oui / autre = Non)");
+        afficherMessage("Voulez-vous enchaîner plusieurs parties ? (Entrée = Oui / autre + Entrée = Non)");
         String reponse = scanner.nextLine();
 
         if (reponse.isEmpty()) {
@@ -223,4 +224,19 @@ public class AffichageTerminal implements Affichage {
             scanner.close();
         }
     }
+    public int afficherMenuReseau() {
+        afficherMessage("");
+        afficherMessage("Mode réseau sélectionné.");
+        afficherMessage("1. Héberger une partie");
+        afficherMessage("2. Rejoindre une partie");
+        System.out.print("Votre choix : ");
+
+        try {
+            return Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            afficherErreurChoixInvalide();
+            return -1;
+        }
+    }
+
 }

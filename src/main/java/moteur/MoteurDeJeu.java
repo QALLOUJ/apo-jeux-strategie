@@ -128,17 +128,17 @@ public abstract class MoteurDeJeu implements Serializable {
                     actionStr = lectureEntree.lireAction(joueurCourant);
                 }
 
-                // 🔥 SAUVEGARDE - Appui sur "save"
+
                 if (actionStr.equalsIgnoreCase("save")) {
-                    affichage.afficherMessage("💾 Sauvegarde en cours...");
-                    affichage.afficherMessage("✅ Partie sauvegardée avec succès !");
+                    affichage.afficherMessage(" Sauvegarde en cours...");
+                    affichage.afficherMessage(" Partie sauvegardée avec succès !");
                     affichage.afficherMessage("À bientôt ! Vous pourrez reprendre la partie au prochain lancement.");
                     Sauvegarde.sauvegarder(this);
                     System.exit(0);
                 }
 
                 if (!estActionValide(actionStr)) {
-                    affichage.afficherMessage("❌ Action invalide !");
+                    affichage.afficherMessage(" Action invalide !");
                     continue;
                 }
 
@@ -146,7 +146,7 @@ public abstract class MoteurDeJeu implements Serializable {
 
                 if (!etatJeu.obtenirPlateau().estPositionValide(position)
                         || !etatJeu.obtenirPlateau().estVide(position)) {
-                    affichage.afficherMessage("❌ Coup impossible !");
+                    affichage.afficherMessage(" Coup impossible !");
                     continue;
                 }
 
@@ -163,19 +163,26 @@ public abstract class MoteurDeJeu implements Serializable {
                             joueurCourant.getSymbole()
                     );
 
-                    String confirmation = lectureEntree.lireAction(joueurCourant);
 
-                    if (confirmation.isEmpty()) {
+
+
+                    boolean confirme = true; // par défaut, si pas terminal
+                    if (lectureEntree instanceof terminal.LectureEntreeTerminal let) {
+                        confirme = let.confirmerCoup(); // affiche le bon message
+                    }
+
+                    if (confirme) {
                         etatJeu.mettreAJourEtat(position, joueurCourant.getSymbole());
                         affichage.afficherMessage("✓ Coup joué !");
                         coupConfirme = true;
                     } else {
-                        affichage.afficherMessage("↩️ Coup annulé");
+                        affichage.afficherMessage("↩ Coup annulé");
                     }
+
                 }
 
             } catch (Exception e) {
-                affichage.afficherMessage("❌ Erreur : " + e.getMessage());
+                affichage.afficherMessage(" Erreur : " + e.getMessage());
             }
         }
 
@@ -223,16 +230,16 @@ public abstract class MoteurDeJeu implements Serializable {
         affichage.afficherMessage("");
 
         // Afficher les informations de la session
-        affichage.afficherMessage("📊 REPRISE DE SESSION");
+        affichage.afficherMessage(" REPRISE DE SESSION");
         affichage.afficherMessage("─".repeat(50));
         affichage.afficherMessage("Nombre total de parties : " + nbPartiesTotal);
         affichage.afficherMessage("Partie en cours : " + partieActuelle + " / " + nbPartiesTotal);
         affichage.afficherMessage("");
-        affichage.afficherMessage("📈 SCORE ACTUEL :");
+        affichage.afficherMessage(" SCORE ACTUEL :");
         affichage.afficherMessage("  " + joueurs.get(0).getNom() + " = " + scores[0] + " point(s)");
         affichage.afficherMessage("  " + joueurs.get(1).getNom() + " = " + scores[1] + " point(s)");
         affichage.afficherMessage("─".repeat(50));
-        affichage.afficherMessage("💾 Reprise de la partie sauvegardée...");
+        affichage.afficherMessage(" Reprise de la partie sauvegardée...");
         affichage.afficherMessage("");
 
         // Boucle pour finir les parties restantes
