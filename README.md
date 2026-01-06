@@ -99,7 +99,7 @@ src/test/java/                # Tests unitaires JUnit
   2. **Priorité 2** : Bloquer la victoire de l'adversaire
   3. **Priorité 3** : Occuper le centre (position stratégique)
   4. **Priorité 4** : Choisir une position aléatoire
-- Recherche en profondeur 2 pour Puissance 4
+
 
 ### 💾 Sauvegarde & Gestion
 - ✅ Sauvegarde/Reprise de parties (sérialisation Java)
