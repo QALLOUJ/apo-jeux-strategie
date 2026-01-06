@@ -147,7 +147,7 @@ mvn clean package
 
 ### Lancer l'application
 ```bash
-mvn exec:java -Dexec.mainClass="apo.Main"
+mvn exec:java  
 ```
 
 Ou directement avec le JAR :
@@ -172,26 +172,26 @@ Mode de jeu :
 3. Joueur à distance
 Votre choix : 1
 
-Nom du Joueur 1 : Alice
-Nom du Joueur 2 : Bob
+Nom du Joueur 1 : Nouha
+Nom du Joueur 2 : Ashley
 
 Voulez-vous enchaîner plusieurs parties ? (Entrée = Oui)
-
+c
 === Partie 1 / 1 ===
-Alice (X) commence !
+Nouha (X) commence !
 
 | 1 2 3 |
 | 4 5 6 |
 | 7 8 9 |
 
-Joueur Alice, entrez votre coup : 1
+Joueur Nouha, entrez votre coup : 1
 
 Aperçu du coup proposé :
 | >X<  2   3  |
 |  4   5   6  |
 |  7   8   9  |
 
-Confirmez-vous votre coup ? (Entrée = oui)
+Confirmez-vous votre coup ? (Entrée = oui/Autre + Entrée = Non)
 ✓ Coup joué !
 ```
 
@@ -228,28 +228,19 @@ mvn clean test
 
 ---
 
-## 📊 Structure du projet
-- **LOC** : ~3000 lignes de code
-- **Tests** : 50+ cas de test unitaires
-- **Javadoc** : Complète et générée
-
 ---
 
 ## 👥 Auteurs
 
 | Nom | Rôle | Contact |
 |-----|------|---------|
-| **Chafae Qallouj** | Conception, Tests, Sauvegarde | [GitHub](https://github.com/QALLOUJ) |
-| **Ashley Padayodi** | Architecture, Moteur, Réseau | - |
-| **Nouha Meqdad** | IA, Diagrammes, Logique | - |
+| **Chafae Qallouj** | [GitHub](https://github.com/QALLOUJ) |
+| **Ashley Padayodi**|[GitHub](https://github.com/ednashley) |
+| **Nouha Meqdad** |  [GitHub](https://github.com/nouha-20)|
 
 ---
 
-## 📝 Licence
 
-Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
-
----
 
 ## 🎓 Contexte académique
 
@@ -267,10 +258,10 @@ Ce projet a été réalisé à titre pédagogique pour mettre en pratique les co
 - [ ] Interface graphique (JavaFX / Swing)
 - [ ] IA Minimax avec profondeur paramétrable
 - [ ] Serveur centralisé pour multijoueur réseau
-- [ ] Sauvegarde persistante (base de données)
-- [ ] Classement global des joueurs
-- [ ] Nouveaux jeux (Échecs simplifié, Gomoku)
-- [ ] Support d'autres langues
+- [ ] Timer pour les parties
+- [ ] Classement global des joueurs 
+- [ ] Nouveaux jeux (jeu de dames, go)
+  
 
 ---
 
