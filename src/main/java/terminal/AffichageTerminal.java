@@ -197,7 +197,6 @@ public class AffichageTerminal implements Affichage {
         System.out.println(joueur2.getNom() + " : " + score2 + " points");
         System.out.println();
     }
-    @Override
     public void afficherMessageFin() {
         afficherMessage("");
         afficherMessage("Merci d'avoir joué ! À bientôt !");

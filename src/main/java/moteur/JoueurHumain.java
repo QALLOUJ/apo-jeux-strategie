@@ -24,8 +24,6 @@ public class JoueurHumain extends Joueur implements Serializable {
 
     /**
      * Définit le système de lecture d'entrée.
-     * Utile lors de la désérialisation.
-     * @param lectureEntree Le système de lecture à utiliser
      */
     public void setLectureEntree(LectureEntree lectureEntree) {
         this.lectureEntree = lectureEntree;
@@ -42,7 +40,7 @@ public class JoueurHumain extends Joueur implements Serializable {
     /**
      * Demande au joueur de saisir un coup avec confirmation optionnelle.
      * Boucle jusqu'à ce que le coup soit confirmé.
-     * @param plateau Le plateau de jeu (non utilisé mais requis par l'interface)
+     * @param plateau Le plateau de jeu
      * @return L'action (coup) validée par le joueur
      */
     @Override
